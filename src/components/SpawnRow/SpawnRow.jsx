@@ -114,7 +114,7 @@ export default function SpawnRow({prop, attDesc}) {
                                 {strAtt.map((input, index) => (
                                     <SpawnRowAttribute
                                             key={`${prop.id}-${input.inputSection}`}
-                                            idx={`${prop.id}-${input.inputSection}`}
+                                            idx={index}
                                             inputs={strAtt}
                                             inputValue={input.inputValue}
                                             inputSection={input.inputSection}
