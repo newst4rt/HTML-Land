@@ -12,8 +12,7 @@ import './CodeBlock.css';
 import './MosaicComponent.css';
 
 
-export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, deleteLocalStorage}) {
-
+export default function MosaicComponent({showPlayBrowser, deleteLocalStorage, toggleMenu}) {
 
   function addTab(name) {
     if (!activeTabs.includes(name)) {
@@ -79,7 +78,6 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
     const mosaicWindowSizeColumn = parseFloat(mosaicSplitColumn.style.top)
     if (isNaN(mosaicWindowSizeRow) || isNaN(mosaicWindowSizeColumn)) return;
 
-
     windowSize.current = ([mosaicWindowSizeRow, 100-mosaicWindowSizeRow])
     windowSizeColumn.current = ([mosaicWindowSizeColumn, 100-mosaicWindowSizeColumn])
 
@@ -93,20 +91,16 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
     if (substrip || substrip.children?.length) {
       const subToolBarWidth = substrip.clientWidth
       setTabWidth(substrip, subToolBarWidth, showSubTabScroll, setShowSubTabScroll)
-
     }
 
-
-  
   }
 
-  function handleTabClick(e, index, tabKey, check) {
+  function handleTabClick(index, tabKey, check) {
     if (clickTimeoutRef.current) {
       clearTimeout(clickTimeoutRef.current);
       clickTimeoutRef.current = null;
       
       if (tabKey && !changeSubTabName && check === '__subhidden__') {
-        
         setChangeSubTabName(tabKey); 
       }
       return;
@@ -126,13 +120,11 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
       deleteLocalStorage.current === false && localStorage.setItem(key, JSON.stringify({ activeTabs, currentTab, subActiveTabs, currentSubTab, showTabScroll, showSubTabScroll, windowSize, htmlValue, cssValue, reactBrowser, index }));
   }
 
-
   const key = `mosaic-session`;
-
 
   const saved = useMemo(() => {
         try { return JSON.parse(localStorage.getItem(key)) ?? {}; } catch { return {}; }
-  });
+  }, []);
 
   const [activeTabs, setActiveTabs] = useState(saved.activeTabs ?? ['__hidden__'])
   const [subActiveTabs, setSubActiveTabs] = useState(saved.subActiveTabs ?? ["__subhidden__", "PAGE-1", "PAGE-2", "+"])
@@ -155,18 +147,18 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
 
 
   const spawnBoxDescription = htmlElements.map((x) => x.description) 
-
-  window.addEventListener('unload', (() => 
-    saveLocalStorage()
-  ));
-
+  
   useEffect(() => {
-        saveLocalStorage();
-    }, [key, activeTabs, subActiveTabs, currentTab, currentSubTab, showTabScroll, showSubTabScroll, htmlValue, cssValue, reactBrowser, index, ]);
+    window.addEventListener('pagehide', saveLocalStorage); 
+    return () => {
+      window.removeEventListener('pagehide', saveLocalStorage)
+    }
+  /* Stale Closure */
+  /* An event listener in React captures the current state, using an empty dependencie array will result in storing the values from first render.  */
+  }, [key, activeTabs, subActiveTabs, currentTab, currentSubTab, showTabScroll, showSubTabScroll, htmlValue, cssValue, reactBrowser, index])
 
   useEffect(() => {
       tabBarHandler();
-
   }, [activeTabs, currentTab]);
 
   useEffect(() => {
@@ -190,7 +182,7 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
 
   return (
     <main>
-      <div className="leftMenu disable">
+      <div className={`leftMenu ${toggleMenu ? "" : "disabled"}`}>
           <h4>HTML-TAGs</h4>
           {spawnBoxName.map((x) => (
             <a key={x} onClick={() => addTab(x)}>
@@ -201,7 +193,8 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
       { activeTabs.length > 1 ?
         <div className="mosaic-container" style={{ height: '100vh', width: '100%' }}>
           <Mosaic
-            className="mosaic-custom-theme bp5-button"
+            key="master"
+            className="mosaic-custom-theme"
             renderTabTitle={({ tabKey }) => tabKey}
             onChange={tabBarHandler}
             renderTabButton={(props) => {
@@ -236,7 +229,7 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
             }}
 
             showTabDragButton={() => true}
-            renderTabToolbar={({ tabs, activeTabIndex, path, DraggableTab }) => {
+            renderTabToolbar={({ tabs, activeTabIndex}) => {
 
             const handleSubmit = (e, tabKey) => {
               e.preventDefault();
@@ -267,11 +260,9 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
                   .map((tabKey, index) => ({ tabKey, index }))
                   .filter(({ tabKey }) => tabKey !== '__hidden__' && tabKey !== '__subhidden__');
 
-              return (
-                <>
-                  <div className="mosaic-tab-bar">
+              console.log('visibleTabs', visibleTabs.map(t => t.tabKey));
 
-                  </div>
+              return (
 
                   <div className="mosaic-tab-bar">
                     <div className="mosaic-tab-bar-controls left">
@@ -284,10 +275,10 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
 
                         return (
                               <button
-                                key={tabKey}
+                                key={`${tabKey}-${index}-btn`}
                                 type="button"
                                 className={`mosaic-tab-button${isActive ? ' -active' : ''}`}
-                                onClick={(e) => handleTabClick(e, index, tabKey, tabs[0])}
+                                onClick={(e) => handleTabClick(index, tabKey, tabs[0])}
 
                               >
                                 { changeSubTabName === tabKey ? 
@@ -307,7 +298,6 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
                                         title="Close tab"
                                         onClick={(e) => {
                                           e.stopPropagation();
-                                          sessionStorage.clear();
                                           if (isPageTab) { 
                                             setSubActiveTabs((prev) => prev.filter((x) => x !== tabKey)) 
                                             if (subActiveTabs.length-2 === currentSubTab) {
@@ -335,7 +325,7 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
 
                     </div>
                   </div>
-                </>
+
               );
               }}
             renderTile={(id, path) => {
@@ -345,7 +335,7 @@ export default function MosaicComponent({showPlayBrowser, setShowPlayBrowser, de
                     <div className="__hidden__"></div>
                   )}
                   { spawnBoxName.includes(id) && (
-                    <div className="spawnBox">
+                    <div className="spawnBox" key={id}>
                       <div className="title-container">
                           <a className="title-spawnbox">{id}</a>
                           <a className="desc-spawnbox">

@@ -18,14 +18,14 @@ function SpawnRowBoolAttribute({id, htmlAttributes, boolAtt, setBoolAtt}) {
     return(   
     <>
         {htmlAttributes.map((x) => (
-        <div className="boolElement" key={`${x}`}>
+        <div className="boolElement" key={`${id}-${x}`}>
             <input 
                 type="checkbox" 
                 onChange={(e) => addBool(e.target)} 
                 checked={Array.isArray(boolAtt) && boolAtt.includes(x)}
-                id={`${id} ${x}`} value={x}
+                id={`${id}-${x}`} value={x}
             />
-            <label htmlFor={`${id} ${x}`}>{x}</label>
+            <label htmlFor={`${id}-${x}`}>{x}</label>
         </div>
         ))}
     </> 
@@ -113,8 +113,8 @@ export default function SpawnRow({prop, attDesc}) {
                                 <label className="exp-title">HTML ATTRIBUTES</label>
                                 {strAtt.map((input, index) => (
                                     <SpawnRowAttribute
-                                            key={input.inputSection}
-                                            idx={index}
+                                            key={`${prop.id}-${input.inputSection}`}
+                                            idx={`${prop.id}-${input.inputSection}`}
                                             inputs={strAtt}
                                             inputValue={input.inputValue}
                                             inputSection={input.inputSection}
@@ -132,6 +132,7 @@ export default function SpawnRow({prop, attDesc}) {
                                 <label className="exp-title bool-attr">BOOLEAN ATTRIBUTES</label>
                                 <div className="form-row">
                                     <SpawnRowBoolAttribute
+                                        key={`${prop.id}-bool`}
                                         id={prop.id}
                                         htmlAttributes={prop.attributes.bool}
                                         boolAtt={boolAtt}

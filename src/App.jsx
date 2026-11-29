@@ -8,6 +8,8 @@ import 'highlight.js/styles/github-dark-dimmed.css';
 export default function App() {
 
   const [ showPlayBrowser, setShowPlayBrowser ] = useState(true)
+  const [ toggleMenu, setToggleMenu ] = useState(false)
+
   const [ isWideScreen, setIsWideScreen ] = useState(window.innerWidth >= 850);
   const deleteLocalStorage = useRef(false)
 
@@ -16,18 +18,21 @@ export default function App() {
       setIsWideScreen(window.innerWidth >= 850);
     }
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize);  
 
     return () => {
       window.removeEventListener('resize', handleResize);
     };
   }, []);
 
+  
+
+
 
   return(
     <>
-      <Header setShowPlayBrowser={setShowPlayBrowser} isWideScreen={isWideScreen} deleteLocalStorage={deleteLocalStorage}/>
-      <Main showPlayBrowser={showPlayBrowser} setShowPlayBrowser={setShowPlayBrowser} deleteLocalStorage={deleteLocalStorage}/>
+      <Header setShowPlayBrowser={setShowPlayBrowser} isWideScreen={isWideScreen} deleteLocalStorage={deleteLocalStorage} setToggleMenu={setToggleMenu}/>
+      <Main showPlayBrowser={showPlayBrowser} deleteLocalStorage={deleteLocalStorage} toggleMenu={toggleMenu}/>
     </>
   )
 

@@ -1,13 +1,9 @@
 import { useState, useEffect } from 'react';
 
 
-/* SpawnRow by an Object */
-
 export default function SpawnRowAttribute({idx, inputs, inputValue, inputSection, setInputs, htmlAttributes, isAdding, setIsAdding, attDesc}) {
 
-
     function spawnExplanationForAttributes(key) {
-
         if (explainAttribute) {
             setExplainAttribute(false)
             return
@@ -63,7 +59,7 @@ export default function SpawnRowAttribute({idx, inputs, inputValue, inputSection
         );
         return data
             .filter(x => !used.has(x))
-            .map(x => <option key={x} value={x}>{x}</option>);
+            .map(x => <option key={`${idx}-${x}`} value={x}>{x}</option>);
     }
 
     function addRow() {

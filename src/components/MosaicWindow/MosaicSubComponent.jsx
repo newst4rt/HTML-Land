@@ -6,17 +6,14 @@ import Editor from '@monaco-editor/react';
 import '/src/components/MosaicComponent.css';
 
 
-
-
-
 function HtmlEditor({idx, htmlValue, setHtmlValue}) {
 
-return <Editor key={idx} options={{ automaticLayout: true }} theme="vs-dark" height="100%" defaultLanguage="html" value={htmlValue} onChange={(e) => setHtmlValue(prev => ({...prev, [idx]: e}))} />
+    return <Editor key={`${idx}-HTML`} options={{ automaticLayout: true }} theme="vs-dark" height="100%" defaultLanguage="html" value={htmlValue} onChange={(e) => setHtmlValue(prev => ({...prev, [idx]: e}))} />
 }
 
 function CssEditor({idx, cssValue, setCssValue}) {
 
-return <Editor key={idx} options={{ automaticLayout: true }} theme="vs-dark" height="100%" defaultLanguage="css" value={cssValue} onChange={(e) => setCssValue(prev => ({...prev, [idx]: e}))} />;
+    return <Editor key={`${idx}-CSS`} options={{ automaticLayout: true }} theme="vs-dark" height="100%" defaultLanguage="css" value={cssValue} onChange={(e) => setCssValue(prev => ({...prev, [idx]: e}))} />;
 }
 
 export default function MosaicSubComponent({idx, htmlValue, setHtmlValue, cssValue, setCssValue}) {
@@ -34,8 +31,8 @@ export default function MosaicSubComponent({idx, htmlValue, setHtmlValue, cssVal
         <MosaicWindow path={path} title={id}>
             
             <div style={{ height: '100%', width: '100%', display: 'flex' }}>
-            {id === 'HTML' && <HtmlEditor idx={idx} htmlValue={htmlValue} setHtmlValue={setHtmlValue} />}
-            {id === 'CSS' && <CssEditor idx={idx} cssValue={cssValue} setCssValue={setCssValue} />}
+                {id === 'HTML' && <HtmlEditor idx={idx} htmlValue={htmlValue} setHtmlValue={setHtmlValue} />}
+                {id === 'CSS' && <CssEditor idx={idx} cssValue={cssValue} setCssValue={setCssValue} />}
             </div>
         </MosaicWindow>
         );
@@ -47,7 +44,7 @@ export default function MosaicSubComponent({idx, htmlValue, setHtmlValue, cssVal
         <Mosaic
             className="mosaic-custom-theme bp5-button"
             value={mosaicValue}            
-            canClose={(tabKey, tabs, index, path) => {
+            canClose={(tabKey) => {
                 if (tabKey === 'HTML' || tabKey === 'CSS') return "noClose";
             }}
             
@@ -56,7 +53,7 @@ export default function MosaicSubComponent({idx, htmlValue, setHtmlValue, cssVal
             }}
             renderTile={renderTile}
 
-            showTabDragButton={() => true}     // sicherstellen, dass Drag-Handle da ist
+            showTabDragButton={() => true}
         />
         </div>
     );
