@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, useMemo } from 'react';
 import  MosaicSubComponent  from '/src/components/MosaicWindow/MosaicSubComponent.jsx'
 import FallBeamBackground from '/src/components/BackGround/FallBeamBackground.jsx'
 import { defaultHTML, defaultCSS } from '/src/components/PlayBrowser/DefaultValues.js'
+import PlayBrowser from '/src/components/PlayBrowser/PlayBrowser.jsx'
 
 import './CodeBlock.css';
 import './MosaicComponent.css';
@@ -357,12 +358,20 @@ export default function MosaicComponent({showPlayBrowser, deleteLocalStorage, to
                   )}
                   { id === 'playbrowser' &&
                     <>
+                      <PlayBrowser htmlValue={htmlValue[subActiveTabs[currentSubTab]]} cssValue={cssValue[subActiveTabs[currentSubTab]]} />
+                      {/*
                       <style>
                         {cssValue[subActiveTabs[currentSubTab]] || ''}
                       </style>
+                      <iframe className="browser-container" title="PlayBrowser" sandbox="" srcDoc={htmlValue[subActiveTabs[currentSubTab]]}></iframe>
+                      
+                      
+                      
                       <div className="browser-container" dangerouslySetInnerHTML={{ __html: htmlValue[subActiveTabs[currentSubTab]] || '' }}>
 
-                      </div>
+                      </div> 
+                      
+                      */}
                     </>
                   }
                   { id && subActiveTabs.includes(id) &&

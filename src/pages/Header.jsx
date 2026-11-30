@@ -90,6 +90,7 @@ export default function Header({setShowPlayBrowser, isWideScreen, deleteLocalSto
                     <button type="submit" className="reset-answerbtn yes" onClick={(e) => {
                         deleteLocalStorage.current = true
                         localStorage.clear()
+                        window.location.reload(); /* Content Policy */
                         }} >Yes</button>
                     <button type="button" className="reset-answerbtn no" onClick={() => setTogglePopup(prev => !prev)}  >No</button> 
                 </form>

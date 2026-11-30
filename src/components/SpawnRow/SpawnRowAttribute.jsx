@@ -58,7 +58,7 @@ export default function SpawnRowAttribute({idx, inputs, inputValue, inputSection
             .map(item => item.inputSection)
         );
         return data
-            .filter(x => !used.has(x))
+            . filter(x => !used.has(x))
             .map(x => <option key={`${idx}-${x}`} value={x}>{x}</option>);
     }
 

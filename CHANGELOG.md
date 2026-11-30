@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.4] 2026.11.30
+
+### Added
+  - Added `/src/components/PlayBrowser/PlayBrowser.jsx`.
+  - Added `/src/components/PlayBrowser/DefaultValue.js`. 
+  - Added content policy for `HTML-Land`.
+  - Added content policy in `PlayBrowser`.
+  - Added iframe in `PlayBrowser`.
+   
+### Changed
+  - Updated CSS in `/src/components/MosaicComponent.css`
+
+### Removed
+  - Removed dangerousinnerHtmlStyle in `PlayBrowser`.
+
 ## [0.1.3] 2026.11.29
 
 ### Fixed
@@ -23,6 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Removed useless parameters in function statements.
   - Removed useless code
   - Removed querySelector statements in Header.jsx
+
+<!-- c5835aea7356eb8d11182bf5453020c6cce94dab -->
+<!-- 0d2f44bbe3e86779191fc5a992eaed3fbc9cf88f -->
 
 ## [0.1.2] 2026.11.27
 
