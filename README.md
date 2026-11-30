@@ -31,7 +31,7 @@
 - [Get Started](#get-started)
   - [Installation](#installation)
   - [Initialization](#initialization)
-  - [Security Risk](#security-risk)
+  - [Security Risks](#security-risks)
 - [Development](#development)
 - [Credits](#credits)
 - [License](#license)
@@ -72,9 +72,9 @@ npm run dev
 *Once the server has started, open the local URL displayed in your terminal (usually http://localhost:5173).*
 
 
-### Security Risk
+### Security Risks
 
-*The platform includes a simulated browser. The browser is not sandboxed and it may cause security issues when hosting or sharing it with others.*
+*The platform includes a simulated browser. The browser uses a sandboxed iframe and with content policy the security has been slightly increased. Nevertheless, some security concerns remain so please be patient when hosting and sharing it with others.*
 
 ## Development
 
