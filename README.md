@@ -87,7 +87,7 @@ Thanks to all contributors and everyone who took part in:
 
   - Meta @ React
   - Kevin Verdieck @ react-mosaic
-  - Microsoft @ moaco-editor
+  - Microsoft @ monaco-editor
   - Ivan Sagalaev @ highlightjs
   - VoidZero Inc. and Vite contributors @ Vite
   - Motion B.V. @ motion
