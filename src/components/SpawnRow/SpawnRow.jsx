@@ -64,7 +64,7 @@ export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
 
         strAtt.map((it) => {
             if (it.inputValue) {
-                _inputValue += `${it.inputSection}=\"${it.inputValue}\" `
+                _inputValue += ` ${it.inputSection}=\"${it.inputValue}\"`
             }
         })
 
@@ -78,7 +78,7 @@ export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
             "\\s*(?=\\/?>)", 
             ''
             ), 
-            ` ${_inputValue.slice(0, -1)}${_boolValue}`
+            `${_inputValue.slice(0, -1)}${_boolValue}`
         ))
 
         setHtmlElement(

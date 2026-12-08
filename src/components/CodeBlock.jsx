@@ -24,7 +24,7 @@ export default function CodeBlock({ code, language = 'javascript' }) {
 
     return (
         <pre className="flex-grow m-auto">
-            <code ref={codeRef} className={`block bg-[#22272E] p-[1em] language-${language.toLowerCase()}`}>
+            <code ref={codeRef} className={`block bg-[#22272E] select-text p-[1em] language-${language.toLowerCase()}`}>
                 {code}
             </code>
         </pre>
