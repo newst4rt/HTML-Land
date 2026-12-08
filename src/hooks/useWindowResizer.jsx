@@ -33,7 +33,7 @@ export default function useWindowResizer(
 
         setResizeColData(prev =>
             prev
-                /* .with(index, value) replace valrootSizeWidthue by index from array */
+                /* .with(index, value) replace value by index from array */
 
                 .with(0, `${Math.max(0, Math.min(rootSizeWidth.current-rootBorder, (cx-(toggleMenu ? 255 : 0))))}px`)
                 .with(2, `${Math.min(rootSizeWidth.current, Math.max(8, (rootSizeWidth.current - cx + (toggleMenu ? 255 : 0) - (rootBorder-2))))}px`)
@@ -116,10 +116,12 @@ export default function useWindowResizer(
         function resizeHandler() {
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(() => {
+                console.log(rootSizeWidth)
                 rootSizeWidth.current = document.querySelector('.window-root').offsetWidth
                 rootSizeHeight.current = document.querySelector('.window-root').offsetHeight
+                console.log(rootSizeWidth)
                 setResizeColData([((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px", "6px", ((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px"])
-                setResizeRowData([(rootSizeHeight.current/2)-3, "6px", (rootSizeHeight.current/2)-3])
+                setResizeRowData([(rootSizeHeight.current/2)-3+"px", "6px", (rootSizeHeight.current/2)-3+"px"])
                 setShowArrows([false, false])
             }, 150);
         }
