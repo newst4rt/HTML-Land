@@ -1,19 +1,5 @@
-nav {
-    display: grid;
-    grid-template-columns: 7em auto 10em;
-    background: linear-gradient(90deg, #1B1B1B 0%, #16171D 100%);
-    z-index: 1;
-    position: relative;
 
-}
-
-.logo {
-    display: flex;
-    justify-content: center;
-    margin-top: 3px;
-
-}
-
+/*
 .menubtn {
     display: block;
     margin: auto;
@@ -31,128 +17,24 @@ nav {
   border-radius: 10px;
   transition: 0.4s;
 }
-
-.start-arrow {
-    position: absolute;
-    top: 50px;
-    pointer-events: none;
-    z-index: 0
-}
-
-.start-text {
-    top: 5px;
-    position: relative;
-    font-family: "Jetbrains Mono, monospace";
-    letter-spacing: 3px;
-    font-weight: 750;
-    left: 9.5px;
-    opacity: 0.9;
-    font-size: 15px;
-}
+*/
 
 
-.leftArrow-logo {
-    left: 55px;
-    color: white;
-    height: 85px;
-    top: 15px;
-
-}
-
-.nav-right {
-    display: grid;
-    text-align: center;
-    grid-template-columns: 0.25fr 0.25fr 0.25fr 0.25fr;
-    align-items: end;
-}
+/*
 
 .nav-right svg {
     color: rgb(67, 67, 67);
     margin-left: 6px;
 }
 
-.buymeacoffee-ref {
-    text-align: left;
-}
+*/
 
-.github-ref {
-    text-align: right;
-}
 
-.playbrowser-ref {
-    align-self: end;
-    margin-bottom: 0.25px;
-}
 
-.nav-right svg:hover {
-    color: rgb(255, 255, 255);
-}
 
-.reset-localstorage {
-    text-align: center;
-}
 
-.reset-popup {
-    position: absolute;
-    z-index: 3;
-    right: 0;
-    background-color: #17181D;
-    padding-bottom: 1em;
-    align-content: center;
-    padding-right: 2.5em;
-    padding-left: 2.5em;
-}
 
-.reset-answerbtn {
-    border: 1px solid white;
-    background-color: transparent;
-    width: 40%;
-    margin-right: 10px;
-}
-
-.reset-answerbtn:hover {
-    background-color: white;
-    color: black;
-    font-weight: 750;
-}
-
-.menubtn:hover .menu-icon {
-  background-color: rgb(154, 162, 170);
-}
-
-.bar1.change {
-    transform: translate(6px, 12px) rotate(-25deg);
-    width: 20px;
-}
-
-.bar2.change {
-    transform: translate(-12.5px, 1.5px) rotate(118deg);
-    width: 20px;
-}
-
-.bar3.change {
-  transform: translate(6px, -9.5px) rotate(25deg);
-  width: 20px;
-}
-
-.change {
-    background-image: linear-gradient(95deg, #CD026D, #0087F4);
-    animation: rotate-gradient 3s linear infinite;
-}
-
-.leftMenu {
-    display: flex;
-    position: relative;
-    z-index: 1;
-    flex-direction: column;
-    align-items: center;
-    padding-left: 7px;
-    padding-right: 35px;
-    height: 100%;
-    align-items: baseline;
-    background-color: #16171D;
-
-}
+/*
 
 .leftMenu a {
     display: block;
@@ -188,7 +70,7 @@ nav {
 .playbrowser-ref:hover .tooltiptext {
   visibility: visible;
 }
-
+*/
 .disable {
     display: none !important;
 }

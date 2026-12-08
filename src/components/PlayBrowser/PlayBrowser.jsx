@@ -18,12 +18,11 @@ export default function PlayBrowser({htmlValue, cssValue}) {
             return InjectStyleMeta + htmlValue
         }
     }
-
     const frameData = htmlValue != null && htmlValue !== "" ? Injector(cssValue, htmlValue) : Injector(cssValue, "")
         
     return(
-        <div className="browser-container">
-            <iframe title="PlayBrowser" sandbox style={{width: "100%", height: "100%", border: "0px", display: "block"}} srcDoc={frameData || ''} />
+        <div className="browser-container h-full">
+            <iframe title="PlayBrowser" className="flex-1 h-full w-full" sandbox="true" srcDoc={frameData || ''} />
         </div>
     )
 }

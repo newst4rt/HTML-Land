@@ -22,8 +22,7 @@ export const defaultHTML =
     <main>
         <!-- Use the main block to write your code -->
         <div class="play-container">
-            <img src="/src/assets/logo.png" height="105" alt="Logo">
-            <h2>Playbrowser</h2>
+            <img src="https://i.postimg.cc/Jz2K1wkp/logo.png" height="105" alt="Logo">
         </div>
     </main>
 </body>
@@ -31,10 +30,7 @@ export const defaultHTML =
 `;
 
 export const defaultCSS = 
-`h2 {
-    margin: 0
-}
-
+`
 .play-container {
     display: block;
     height: 100%;

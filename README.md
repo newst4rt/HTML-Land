@@ -6,12 +6,13 @@
   <h1>HTML-Land<br></h1>
   An interactive playground featuring a wide range of HTML elements, allowing learners to explore their functionality through practical, visual examples. 
   </br></br>
-  <img  height="86" alt="HTML-Land" src="https://github.com/user-attachments/assets/c182747e-23fb-4c5f-ad40-d649a440a82e" />
-  <br>
-  
+
+  [<img height="200" alt="HTML-LAND" src="https://github.com/user-attachments/assets/132a0b60-62ec-4f07-81a6-965b936aa0eb"/>](#)
+
  [![React](https://img.shields.io/badge/-%2320232a.svg?&logo=react&logoColor=%2361DAFB&style=for-the-badge)](https://benevolent-cucurucho-392284.netlify.app/)[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge&labelColor=%2320232a)](https://benevolent-cucurucho-392284.netlify.app/) 
- <br/><br/>
- [![Status](https://img.shields.io/badge/Status-Prototype-orange)](#) [![License MIT](https://img.shields.io/badge/License-MIT-blue)](#)   <br>
+ <br/>
+
+ [![Status](https://img.shields.io/badge/Status-Pre%E2%80%93Alpha-yellow)](#) [![License MIT](https://img.shields.io/badge/License-MIT-blue)](#)   <br>
 
 
 
@@ -40,19 +41,16 @@
 
 ### The Beginning
 
-*The motivation behind building this project was the limited range of HTML elements that every web developer should be familiar with. Reading documentation can sometimes be annoying and HTML is a very easy-to-understand language in web development. Even a documentation is sometimes not necessary to understand how an element in HTML works. HTML-Land shows a different way of learning by providing interactive, rendered examples in the browser with the option to choose between the different available attributes.*
+*The motivation behind building this project was the limited range of HTML elements that every web developer should familiar with. HTML is a very easy understandable language in web development. Even a documentation is sometimes not necessarily needed of understanding how an element in HTML works. HTML-Land shows a different way of learning by providing interactive, painted examples in the browser.*
 
 
 ### How it works
 
-*HTML-Land uses React under the hood. Most of the code is written in JavaScript and JSX, while the HTML examples, explanations and pictures have been generated with the assistance of AI. The project also relies on various third-party libraries to enhance the user experience — more information, see [here](/THIRD-PARTY-NOTICES.md).*
+*HTML-Land uses React under the hood. Most of the code is written in JavaScript and JSX, and almost all of the code has been written by a *human*. The HTML examples, explanations and ~~pictures~~ have been generated with the assistance of AI. The project also relies on various third-party libraries to enhance the user experience — more information, see [here](/THIRD-PARTY-NOTICES.md).*
 
 ### Why HTML-Land
 
-*The platform is an interactive educational platform designed to help learners understand elements of HTML more easily. Its integrated browser allows users to experiment with HTML and CSS, while its browser-like interface is designed to enhance the learning experience by providing an intuitive and flexible workspace.*
-
-*Rendered examples provide clarity when choosing the right element, while selecting from predefined HTML attributes makes it easier to explore the capabilities and functionality of each individual HTML tag.*   
-
+*The platform is an interactive platform designed to help learners understand elements of HTML more easily. Its integrated browser allows to experiment in a browser-like interface. Also a list of available HTML elements makes it easier to decide which one suits as best for the current situation. With the integrated `Monaco-Editor` the user experience has also improved significantly. All in all, the platform enhance learning experiences in a different way.*
 
 ## Get Started
 
@@ -74,7 +72,7 @@ npm run dev
 
 ### Security Risks
 
-*The platform includes a simulated browser. The browser uses a sandboxed iframe and with content policy the security has been slightly increased. Nevertheless, some security concerns remain so please be patient when hosting and sharing it with others.*
+*The platform includes a simulated browser. The browser uses a sandboxed iframe and with content policy the security has been moderate increased. There are still security concerns present. Please be careful when hosting and sharing it with others.*
 
 ## Development
 
@@ -86,14 +84,10 @@ npm run dev
 Thanks to all contributors and everyone who took part in:
 
   - Meta @ React
-  - Kevin Verdieck @ react-mosaic
   - Microsoft @ monaco-editor
   - Ivan Sagalaev @ highlightjs
+  - Windi CSS @ Veritas Raven
   - VoidZero Inc. and Vite contributors @ Vite
-  - Motion B.V. @ motion
-
-*HTML-Land was coded by a human, with AI used for assistance.* 
-
 
 ## License
 

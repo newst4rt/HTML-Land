@@ -5,6 +5,75 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] 2026.12.08 ~ PRE-ALPHA
+
+### Added
+  - Added `/src/styles` directory
+    - Added `main.css`
+    - Added `windi.css`
+
+### Fixed
+  - Fixed plenty bugs
+
+### Changed
+  - Changed most of CSS to WINDI CSS 
+  - Changed `README.md`
+    - New logo
+    - Paraphrasing...
+
+### Removed
+
+  - `MosaicWindow` and `motion` from `THIRD-PARTY-NOTICES.md`
+  -  Removed CSS files
+    - `/src/pages/Main.css` `/src/pages/Header.css` `/src/components/SpawnRow.css` 
+  -  Removed pictures from `src/assets/`
+
+## [0.2.1] 2026.12.07
+
+### Added
+  - Added closing tag in navbar
+    - link closing tag with resize bar
+    - added behavior during resize.   
+  - Added function
+    - `changeWindowSizebyNavArrow` in `/src/components/WindowManager.jsx`
+
+
+
+## [0.2] 2026.12.06
+
+### Added
+  - Window Manager @newst4rt
+    - Added `src/components/WindowManager.jsx`
+    - Added `src/components/WindowManager/SpawnWindow.jsx`
+    - Features: `Tab Bar`
+      - Included: `Tab Closer`, `Tab Opener`, `Tab Switcher`, `Can't Close Tab`, `scroll arrows when bar is full`
+    - Features: `Window Resizer`
+      - Included: `Display arrows in bar after resize`, `rollback to initial state when browser has changed its size`, 
+      <!-- using pixel instead of percentage due to weird behavior of Monaco Editor --> 
+  - Added Windi CSS
+    - in `vite.config.js` and `main.jsx` 
+  - Added Custom Hook `/src/Hooks/useWindowResizer.jsx`
+    <!-- first custom hook  -->
+
+### Changed
+  - ***Code has been Refactored***
+  - **Style has been changed**
+    - Included: `Home`, `Background`, `Navbar`
+    <!-- Due to switching to windi, style has also been changed slightly from the past version --> 
+  - Changed Home Screen `/src/pages/Main.jsx`
+  - Changed `/src/components/PlayBrowser/PlayBrowser.jsx`
+  - Changed `/src/components/SpawnRow.css`
+  - Changed `/src/components/SpawnRow/SpawnRow.jsx`
+
+### Removed
+  - Removed many CSS
+  - Removed **MosaicWindow** , *motion*
+  - Removed `/src/components/BackGround/FallBeamBackground.jsx`
+  - Removed `/src/components/MosaicComponent.css`
+  - Removed `/src/components/MosaicComponent.jsx`
+  - Removed `/src/components/MosaicWindow/MosaicSubComponent.jsx`
+  - Removed `/src/components/Codeblock.css`
+
 ## [0.1.4] 2026.11.30
 
 ### Added

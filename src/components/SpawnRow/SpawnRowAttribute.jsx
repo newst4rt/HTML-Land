@@ -78,22 +78,22 @@ export default function SpawnRowAttribute({idx, inputs, inputValue, inputSection
 
     return(
         <>
-            <div className={`form-row ${isRemoving ? 'removing ' : ''}${idx === inputs.length-1 && isAdding ? 'isNew' : ''}`} onAnimationEnd={(e) => {handleAnimationEnd({e})}} >
+            <div className={`form-row min-h-6 ${isRemoving ? 'removing ' : ''}${idx === inputs.length-1 && isAdding ? 'isNew' : ''}`} onAnimationEnd={(e) => {handleAnimationEnd({e})}} >
                 <button type="button" className={`${inputSection}-attribute bt-exp`} onClick={() => spawnExplanationForAttributes(inputSection)}>{explainAttribute ? "❌" : "❓"}</button>
 
-                <label><select size="1" value={inputSection ?? ""} onChange={(e) => updateInput(idx, "inputSection", e.target.value)}
+                <label><select className="h-full border mr-1 border border-[var(--border)] rounded-[3px] bg-[transparent] px-2 font-semibold min-h-[27px] min-w-[80px] text-center" size="1" value={inputSection ?? ""} onChange={(e) => updateInput(idx, "inputSection", e.target.value)}
                 ><SelectOption idx={idx} data={htmlAttributes} usedAttributes={inputs}/></select></label>
-                <div className="attribute-textbox">
-                    <input type="text" value={inputValue ?? ""} onChange={(e) => updateInput(idx, "inputValue", e.target.value)} onKeyDown={(e) => {
+                <div className="attribute-textbox flex flex-grow min-w-[50px] mr-[30px]">
+                    <input type="text" className="pl-1" value={inputValue ?? ""} onChange={(e) => updateInput(idx, "inputValue", e.target.value)} onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                         e.preventDefault();
                     }}}/>
-                    {inputs.length > 1 ? (<button type="button" className="minusbtn"onClick={() => handleRemove()}>-</button>) : (undefined)}       
-                    <button className={`plusbtn ${inputs.length > htmlAttributes.length-1 ? "disabled" : "active"}`} type="button" onClick={addRow}>+</button>
+                    {inputs.length > 1 ? (<button type="button" className="minusbtn ml-1 text-[2em] relative -top-[2px]"onClick={() => handleRemove()}>-</button>) : (undefined)}       
+                    <button className={`plusbtn text-[1.5em] ml-1 ${inputs.length > htmlAttributes.length-1 ? "disabled" : "active"}`} type="button" onClick={addRow}>+</button>
                 </div>
             </div>
             { explainAttribute && 
-                <div className="explain-attribute">
+                <div className="explain-attribute animated animate-slide-in">
                     <span>
                         {explainAttribute}
                     </span>

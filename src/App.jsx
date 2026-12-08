@@ -9,6 +9,7 @@ export default function App() {
 
   const [ showPlayBrowser, setShowPlayBrowser ] = useState(true)
   const [ toggleMenu, setToggleMenu ] = useState(false)
+  const [ toggleWindow, setToggleWindow ] = useState(false)
 
   const [ isWideScreen, setIsWideScreen ] = useState(window.innerWidth >= 850);
   const deleteLocalStorage = useRef(false)
@@ -25,14 +26,10 @@ export default function App() {
     };
   }, []);
 
-  
-
-
-
   return(
     <>
-      <Header setShowPlayBrowser={setShowPlayBrowser} isWideScreen={isWideScreen} deleteLocalStorage={deleteLocalStorage} setToggleMenu={setToggleMenu}/>
-      <Main showPlayBrowser={showPlayBrowser} deleteLocalStorage={deleteLocalStorage} toggleMenu={toggleMenu}/>
+      <Header toggleWindow={toggleWindow} deleteLocalStorage={deleteLocalStorage} setToggleMenu={setToggleMenu}/>
+      <Main toggleWindow={toggleWindow} setToggleWindow={setToggleWindow} deleteLocalStorage={deleteLocalStorage} toggleMenu={toggleMenu}/>
     </>
   )
 

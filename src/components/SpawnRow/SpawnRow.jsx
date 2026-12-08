@@ -18,21 +18,22 @@ function SpawnRowBoolAttribute({id, htmlAttributes, boolAtt, setBoolAtt}) {
     return(   
     <>
         {htmlAttributes.map((x) => (
-        <div className="boolElement" key={`${id}-${x}`}>
+        <div className="boolElement p-[10px_10px] font-extrabold mr-[7.5px] mb-[11px] text-[0.85em] tracking-[0.25em]  border border-[var(--border)] " key={`${id}-${x}`}>
             <input 
                 type="checkbox" 
+                className="mr-2"
                 onChange={(e) => addBool(e.target)} 
                 checked={Array.isArray(boolAtt) && boolAtt.includes(x)}
                 id={`${id}-${x}`} value={x}
             />
-            <label htmlFor={`${id}-${x}`}>{x}</label>
+            <label className="relative -top-[1px]" htmlFor={`${id}-${x}`}>{x}</label>
         </div>
         ))}
     </> 
     )
 }
 
-export default function SpawnRow({prop, attDesc}) {
+export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
     const key = `spawnrow:${prop.id}`;
 
     const saved = useMemo(() => {
@@ -44,7 +45,7 @@ export default function SpawnRow({prop, attDesc}) {
     }, [key]);
 
     const [active, setActive] = useState(saved.active ?? false);
-    const [initRow, setInitRow] = useState(saved.initRow ?? false);
+    const [initRow, setInitRow] = useState(saved.active ?? false);
     const [strAtt, setStrAtt] = useState(saved.strAtt ?? [{ inputSection: "id", inputValue: "" }]);
     const [boolAtt, setBoolAtt] = useState(saved.boolAtt ?? [""]);
     const [isAdding, setIsAdding] = useState(false);
@@ -53,7 +54,7 @@ export default function SpawnRow({prop, attDesc}) {
     const [htmlElement, setHtmlElement ] = useState(prop.component())
 
     useEffect(() => {
-        localStorage.setItem(key, JSON.stringify({ active, initRow, strAtt, boolAtt, styleRow, displayCode }));
+        !deleteLocalStorage.current && localStorage.setItem(key, JSON.stringify({ active, initRow, strAtt, boolAtt, styleRow, displayCode }));
     }, [key, active, initRow, strAtt, boolAtt, styleRow, displayCode]);
 
     useEffect(() => {
@@ -93,24 +94,24 @@ export default function SpawnRow({prop, attDesc}) {
 
     return(
         <>
-            <div className="html-container">
-                <div className={"grid-row " + prop.id}>
-                    <div className="column-one">
+            <div className={`${prop.id}-container`}>
+                <div className={`grid grid-cols-[2fr_3fr] text-left mb-5 mr-4 ${prop.id}`}>
+                    <div className="column-one flex text-center m-auto">
                         {htmlElement}
                     </div>
-                    <div className="column-two">
-                        <CodeBlock code={displayCode} language="HTML" />
-                        <button className="toggle-arrow" onClick={initRow ?  () => setActive(!active) : setInitRow(true)}>
+                    <div className="column-two flex min-w-0 flex-grow-1">
+                        <CodeBlock code={displayCode} language="HTML" className="test" />
+                        <button className="toggle-arrow w-auto ml-4 mr-1" onClick={initRow ? () => setActive(!active) : () => {setInitRow(true); setActive(!active)}}>
                             {active ? '▼' : '◀'}
                         </button>
                     </div>
                 </div>
                 {initRow ? (
-                <div className={`grid-row hidden ${prop.id} ${active ? '' : 'disabled'}`}>
+                <div className={`grid-row grid grid-cols-[2fr_minmax(0,_3fr)] text-[1em]  mr-1 ${prop.id} ${active ? '' : 'hidden'}`}>
                     <div className="empty-column-1"></div>
-                        <div className="data-column-2">
+                        <div className="data-column-2 flex flex-col gap-1">
                             <form>
-                                <label className="exp-title">HTML ATTRIBUTES</label>
+                                <label className="exp-title t-subspawn">HTML ATTRIBUTES</label>
                                 {strAtt.map((input, index) => (
                                     <SpawnRowAttribute
                                             key={`${prop.id}-${input.inputSection}`}
@@ -129,8 +130,8 @@ export default function SpawnRow({prop, attDesc}) {
 
                             <form>
                                 
-                                <label className="exp-title bool-attr">BOOLEAN ATTRIBUTES</label>
-                                <div className="form-row">
+                                <label className="exp-title mt-[15px] t-subspawn">BOOLEAN ATTRIBUTES</label>
+                                <div className="form-row ">
                                     <SpawnRowBoolAttribute
                                         key={`${prop.id}-bool`}
                                         id={prop.id}

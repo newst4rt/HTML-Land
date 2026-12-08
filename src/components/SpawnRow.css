@@ -1,163 +1,23 @@
-.spawnBox {
-    display: block;
-    container: spawnBox / inline-size;
-}
 
-.spawnBox h1 {
-    font-size: 25px;
-    background: linear-gradient(90deg, #0a0808, #262731);
-    text-align: center;
-    user-select: none;
-}
+@layer components {
 
-.spawnBox .title-spawnbox {
-    display: block;
-    padding: 10px 20px;
-    padding-top: 20px;
-    font-size: 16px;
-    font-weight: 950;
-    letter-spacing: 0.2em;
-}
-
-.spawnBox .desc-spawnbox {
-    display: inline-block;
-    padding: 0px 20px;
-    font-size: 13px;
-    font-weight: 250;
-    letter-spacing: 0.1em;
-}
-
-.input-type h1 {
-    text-align: left;
-    margin: 10px;
 
 }
 
-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
-  
-  /* moving the plus in the button upward */
-  padding-bottom: 2px; 
-}
-
-
-
-.boolElement {
-    padding: 2px 5px;
-    margin-right: 7.5px;
-    margin-bottom: 10px;
-    font-size: 0.75em;
-    letter-spacing: 2px;
-    font-weight: 750;
-    border: 1px solid #262731;
-
-}
-
-.boolElement input[type="checkbox"] {
-    margin-right: 10px;
-}
-
-.title-container {
-    display: block;
-    border-bottom: 2px solid #262731;
-    padding-bottom: 16px;
-}
-
-.grid-row {
-    display: grid;
-    grid-template-columns: 2fr minmax(0, 3fr);
-
-    text-align: left;
-    margin: 10px;
-    column-gap: 3px;
-
-}
+/* IDK MAY WINDI IS NOT SUPPORTING THIS ? */
 
 .explain-attribute {
-    font-family: "Lato", sans-serif;
     animation: slideIn 750ms ease-out;
-    overflow: hidden;
-    width: 90%;
-    text-align: left;
-    font-size: 0.65em;
-    font-weight: 650;
-    font-style: italic;
-    letter-spacing: 0.085em;
-    line-height: 20px;
-    color: gray;
-    margin-top: 10px;
-    margin-bottom: 10px;
-}
-
-
-.column-one {
-    display: flex;
-    text-align: center;
-    margin: auto
-}
-
-.column-two {
-    display: flex;
-    flex-grow: 1;
-    min-width: 0;
-}
-
-.bool-attr {
-    margin-top: 10px;
-}
-
-.toggle-arrow  {
-    width: 2em;
-    background-color: transparent;
-    border: 0px solid transparent;
-    margin-left: 5px;
-
-}
-
-.toggle-arrow:hover {
-    cursor: pointer;
 }
 
 .disabled {
     display: none !important;
 }
 
-.form-row > label {
-    top: -2px;
-    position: relative;
-
-}
-
-.form-row > label > select {
-    width: 100px;
-}
-
-.boolElement label {
-    top: -1px;
-    position: relative;
-    user-select: none;
-} 
-
-.exp-title {
-    display: flex;
-    width: 84%;
-    font-size: 0.8em;
-    border-bottom: 2px solid #262731;
-    margin-bottom: 10px;
-}
 
 
-.attribute-textbox {
-    display: flex;
-    flex-wrap: nowrap;
-    flex-grow: 1;
-    min-width: 50px;
-    margin-right: 30px;
-}
 
+/*
 .attribute-textbox > button {
     background-color: transparent;
     border: 0px dashed rgba(56, 60, 61, 0.5);
@@ -166,26 +26,6 @@ button {
 
 }
 
-.minusbtn {
-    padding-bottom: 8.5px; 
-    font-size: 2em ;   
-}
-
-.plusbtn {
-    font-size: 1.5em;
-}
-
-
-.data-column-2 select {
-    height: 23px;
-    border: 1px solid black;
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
-    background-color: transparent;
-    text-align: center;
-    border-color: rgba(56, 60, 61, 0.5);
-    border-radius: 4px;
-    margin-right: 5px;
-}
 
 .data-column-2 option {
 
@@ -193,6 +33,12 @@ button {
     background-color: #16171D;
     border-color: rgba(56, 60, 61, 0.5);
 }
+
+*/
+
+
+
+
 
 select:focus {
     outline: none; 
@@ -220,12 +66,7 @@ option:checked {
 
 }
 
-.bt-exp {
-    background-color: transparent;
-    border: 0px;
 
-
-}
 
 .form-row input[type="text"]:focus {
     outline: none; 
@@ -233,38 +74,25 @@ option:checked {
 }
 
 
-.data-column-2 form {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
 
-.form-row {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    flex-wrap: wrap;
-    transform-origin: top;
-}
+
 
 .isNew {
-    animation: rowAdd 2260ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: rowAdd 1000ms cubic-bezier(0.22, 1, 0.36, 1);
     transform-origin: top;
     overflow: hidden;
 }
 
 .data-column-2 {
     animation: slideIn 1550ms ease-out;
-
-
 }
-
 
 .form-row.removing {
     animation: slideOut 300ms ease-in forwards;
     pointer-events: none;
 }
 
+/*
 textarea {
     resize: none;
     width: 32.3em;
@@ -274,7 +102,7 @@ textarea {
 .row-style {
     display: flex;
 }
-
+*/
 /* weird CSS behaviour with dialog */
 .column-one dialog {
     margin: 0;

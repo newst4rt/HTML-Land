@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import hljs from 'highlight.js/lib/common';
 import CopyButtonPlugin from 'highlightjs-copy';
 import 'highlightjs-copy/dist/highlightjs-copy.min.css';
+import "highlight.js/styles/github-dark.css";
 
 hljs.addPlugin(new CopyButtonPlugin({
     hook: (text, el) => {
@@ -22,8 +23,8 @@ export default function CodeBlock({ code, language = 'javascript' }) {
     }, [code, language]);
 
     return (
-        <pre>
-            <code ref={codeRef} className={`language-${language.toLowerCase()}`}>
+        <pre className="flex-grow m-auto">
+            <code ref={codeRef} className={`block bg-[#22272E] p-[1em] language-${language.toLowerCase()}`}>
                 {code}
             </code>
         </pre>
