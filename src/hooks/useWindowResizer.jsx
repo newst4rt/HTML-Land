@@ -37,8 +37,6 @@ export default function useWindowResizer(
 
                 .with(0, `${Math.max(0, Math.min(rootSizeWidth.current-rootBorder, (cx-(toggleMenu ? 255 : 0))))}px`)
                 .with(2, `${Math.min(rootSizeWidth.current, Math.max(8, (rootSizeWidth.current - cx + (toggleMenu ? 255 : 0) - (rootBorder-2))))}px`)
-
-                /*.with(2, `${Math.min(rootSizeWidth.current, Math.max(8, (rootSizeWidth.current - cx + `${toggleMenu ? 255 : 0}` - (rootBorder-2))))}px`)*/
                 /* %-Formula
                 .with(0, `${toggleMenu ? ((cx-255)/(rootSizeWidth.current/100)) : (cx)/(rootSizeWidth.current/100)}%`)
                 .with(2, `${toggleMenu ? (rootSizeWidth.current - cx + 255)/(rootSizeWidth.current/100) : (rootSizeWidth.current - cx)/(rootSizeWidth.current/100)}%`)
@@ -50,8 +48,8 @@ export default function useWindowResizer(
         setResizeRowData(prev =>
             prev
                 /* .with(index, value) replace value by index from array */
-                .with(0, `${Math.min((rootSizeHeight.current-6) ,Math.max(0 ,(cy-navHeight.current)))}px`) 
-                .with(2, `${Math.max(6 ,(rootSizeHeight.current - cy))}px`) 
+                .with(0, `${Math.max(0, Math.min(rootSizeHeight.current-6, (cy-(toggleMenu ? 255 : 0))))}px`)
+                .with(2, `${Math.min(rootSizeHeight.current-6, Math.max(0, (rootSizeHeight.current - cy)))}px`)
                 /* %-Formula
                 .with(0, `${(cy-navHeight.current)/(rootSizeHeight.current/100)}%`)
                 .with(2, `${(rootSizeHeight.current - cy + navHeight.current)/(rootSizeHeight.current/100)}%`)
