@@ -6,6 +6,7 @@ export default function useWindowResizer(
     resizeColData,
     setResizeColData,
     setResizeRowData,
+    windowRoot,
     rootSizeWidth,
     rootSizeHeight,
     toggleMenu,
@@ -28,7 +29,6 @@ export default function useWindowResizer(
             if (cx > (rootSizeWidth.current*0.88) && setShowArrows([false, true])) return
             if (cx > (rootSizeWidth.current*0.10) && cx < (rootSizeWidth.current*0.88) && setShowArrows([false, false])) return 
         }
-
         navArrowResizeHandler(cx)
 
         setResizeColData(prev =>
@@ -66,8 +66,16 @@ export default function useWindowResizer(
         colResizeHandler(rect.x)
     }
 
+    function pointerEnd() {
+        /*
+          * by releasing the finger from the touchscreen, e.buttons remains 1.
+          * as for this reason, 
+        */
+        setResizeMode(null)
+    }
 
     function pointermove(e) {
+
         if (e.buttons !== 1 ) {
             setResizeMode(null)
             return
@@ -88,12 +96,19 @@ export default function useWindowResizer(
 
     /* Window Resize Handler */
     useEffect(() => {
+
         if (!resizeMode) return
 
 
         document.addEventListener('pointermove', pointermove)
+        /* Touchscreen  */
+        if (window.matchMedia('(pointer: coarse)').matches) { 
+            document.addEventListener('pointerup', pointerEnd);
+        }
+        
         return () => {
             document.removeEventListener('pointermove', pointermove)
+            document.removeEventListener('pointerup', pointermove)
         }
     }, [resizeMode])
 
@@ -116,10 +131,8 @@ export default function useWindowResizer(
         function resizeHandler() {
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(() => {
-                console.log(rootSizeWidth)
-                rootSizeWidth.current = document.querySelector('.window-root').offsetWidth
-                rootSizeHeight.current = document.querySelector('.window-root').offsetHeight
-                console.log(rootSizeWidth)
+                rootSizeWidth.current = windowRoot.current.offsetWidth
+                rootSizeHeight.current = windowRoot.current.offsetHeight
                 setResizeColData([((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px", "6px", ((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px"])
                 setResizeRowData([(rootSizeHeight.current/2)-3+"px", "6px", (rootSizeHeight.current/2)-3+"px"])
                 setShowArrows([false, false])
