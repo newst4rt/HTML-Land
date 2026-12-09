@@ -85,7 +85,6 @@ Thanks to all contributors and everyone who took part in:
 
   - Meta @ React
   - Microsoft @ monaco-editor
-  - Ivan Sagalaev @ highlightjs
   - Windi CSS @ Veritas Raven
   - VoidZero Inc. and Vite contributors @ Vite
 

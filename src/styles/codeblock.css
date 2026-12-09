@@ -1,0 +1,21 @@
+
+@layer components {
+.cb-tag {
+    @apply text-green-200
+}
+.cb-attributestr {
+    @apply text-blue-300
+}
+.cb-string {
+    @apply text-blue-200
+}
+.cb-quotationmark {
+    @apply text-blue-200
+}
+.cb-attributebool {
+    @apply text-blue-300 font-semibold
+}
+.cb-innerhtml {
+    @apply text-[#d2c798]
+}
+}

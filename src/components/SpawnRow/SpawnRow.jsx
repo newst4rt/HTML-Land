@@ -1,4 +1,4 @@
-import CodeBlock from '/src/components/CodeBlock';
+import CodeBlock from '/src/components/CodeBlock/CodeBlock'
 import { useState, cloneElement, useEffect, useMemo } from 'react';
 import SpawnRowAttribute from '/src/components/SpawnRow/SpawnRowAttribute';
 
@@ -47,7 +47,7 @@ export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
     const [active, setActive] = useState(saved.active ?? false);
     const [initRow, setInitRow] = useState(saved.active ?? false);
     const [strAtt, setStrAtt] = useState(saved.strAtt ?? [{ inputSection: "id", inputValue: "" }]);
-    const [boolAtt, setBoolAtt] = useState(saved.boolAtt ?? [""]);
+    const [boolAtt, setBoolAtt] = useState(saved.boolAtt ?? []);
     const [isAdding, setIsAdding] = useState(false);
     const [styleRow, setStyleRow] = useState(saved.styleRow ?? false);
     const [displayCode, setDisplayCode ] = useState(saved.displayCode ?? prop.code);
@@ -78,7 +78,7 @@ export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
             "\\s*(?=\\/?>)", 
             ''
             ), 
-            `${_inputValue.slice(0, -1)}${_boolValue}`
+            `${_inputValue}${_boolValue}`
         ))
 
         setHtmlElement(
@@ -100,7 +100,7 @@ export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
                         {htmlElement}
                     </div>
                     <div className="column-two flex min-w-0 flex-grow-1">
-                        <CodeBlock code={displayCode} language="HTML" className="test" />
+                        <CodeBlock displayCode={displayCode} />
                         <button className="toggle-arrow w-auto ml-4 mr-1" onClick={initRow ? () => setActive(!active) : () => {setInitRow(true); setActive(!active)}}>
                             {active ? '▼' : '◀'}
                         </button>

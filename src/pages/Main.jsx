@@ -7,8 +7,8 @@ export default function Main({setToggleWindow, deleteLocalStorage, toggleMenu, t
 
     return(
         <>
-            <div className="intro absolute left-[50%] top-[50%] transform transform -translate-x-1/2 -translate-y-1/2 animate-[leftClip_6s_ease-out]">
-                <p className="headline-logo text-8xl text-center">
+            <div className="intro flex w-full absolute left-[50%] top-[50%] transform transform -translate-x-1/2 -translate-y-1/2 ">
+                <p className="headline-logo flex-shrink-0 m-auto text-8xl text-center animate-[leftClip_6s_ease-out]">
                     &lt;/&gt;
                 </p>
             </div>
