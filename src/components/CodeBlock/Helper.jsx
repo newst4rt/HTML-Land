@@ -78,5 +78,5 @@ export function insertInnerHtml(value) {
   * => [ 'input', 'type="button"', 'class="btn"', 'disabled' ]
 */
 export function splitTag(input) {
-    return input?.match(new RegExp(`(\\w+)=?([\'\"\`])?.*?\\2`, 'gsm')) || false
+    return input?.match(new RegExp(`(\/?\\w+)=?([\'\"\`])?.*?\\2`, 'gsm')) || false
 }
