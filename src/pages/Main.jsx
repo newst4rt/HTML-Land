@@ -1,7 +1,6 @@
 import '/src/components/SpawnRow.css'
 import SpawnRow from '/src/components/SpawnRow/SpawnRow'
 import WindowManager from '/src/components/WindowManager'
-import DotBackground from '/src/components/Background'
 
 export default function Main({setToggleWindow, deleteLocalStorage, toggleMenu, toggleWindow}) {
 
