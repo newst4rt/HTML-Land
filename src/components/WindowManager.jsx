@@ -10,6 +10,7 @@ import SpawnWindow from '/src/components/WindowManager/SpawnWindow.jsx'
 import SpawnRow from '/src/components/SpawnRow/SpawnRow.jsx'
 import PlayBrowser from '/src/components/PlayBrowser/PlayBrowser.jsx'
 import MonacoEditor from '/src/components/MonacoEditor/MonacoEditor.jsx'
+
  /* Utils */
 import ChangeWindowSizebyNavArrow from '/src/components/Helper/ChangeWindowSizebyNavArrow.jsx'
 
@@ -65,12 +66,13 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
     const spawnBoxName = htmlElements.map((x) => x.name)
     const rootSizeWidth = useRef(0)
     const rootSizeHeight = useRef(0)
+    const windowRoot = useRef(0)
 
     const [showArrows, setShowArrows] = useState([false, false])
 
 
     /* Custom Hook */
-    useWindowResizer(resizeMode, setResizeMode, resizeColData, setResizeColData, setResizeRowData, rootSizeWidth, rootSizeHeight, toggleMenu, toggleWindow, setShowArrows)
+    useWindowResizer(resizeMode, setResizeMode, resizeColData, setResizeColData, setResizeRowData, windowRoot, rootSizeWidth, rootSizeHeight, toggleMenu, toggleWindow, setShowArrows)
 
     /* Add new Tab */
     useEffect(() => {
@@ -135,7 +137,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
             </div>
             { spawnedTab.length > 0 &&
             <>
-                <div className={`window-root min-h-0 min-w-0 z-1 grid bg-winman w-full ${resizeMode ? " resize-event" : "pointer-events-auto"}`} style={{gridTemplateColumns: resizeColData.join(" ")}}>
+                <div ref={windowRoot} className={`window-root min-h-0 min-w-0 z-1 grid bg-winman w-full ${resizeMode ? " resize-event" : "pointer-events-auto"}`} style={{gridTemplateColumns: resizeColData.join(" ")}}>
                     <SpawnWindow
                         id="spawnrow"
                         tabTemplate="column"

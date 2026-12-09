@@ -6,6 +6,7 @@ export default function useWindowResizer(
     resizeColData,
     setResizeColData,
     setResizeRowData,
+    windowRoot,
     rootSizeWidth,
     rootSizeHeight,
     toggleMenu,
@@ -28,17 +29,14 @@ export default function useWindowResizer(
             if (cx > (rootSizeWidth.current*0.88) && setShowArrows([false, true])) return
             if (cx > (rootSizeWidth.current*0.10) && cx < (rootSizeWidth.current*0.88) && setShowArrows([false, false])) return 
         }
-
         navArrowResizeHandler(cx)
 
         setResizeColData(prev =>
             prev
-                /* .with(index, value) replace valrootSizeWidthue by index from array */
+                /* .with(index, value) replace value by index from array */
 
                 .with(0, `${Math.max(0, Math.min(rootSizeWidth.current-rootBorder, (cx-(toggleMenu ? 255 : 0))))}px`)
                 .with(2, `${Math.min(rootSizeWidth.current, Math.max(8, (rootSizeWidth.current - cx + (toggleMenu ? 255 : 0) - (rootBorder-2))))}px`)
-
-                /*.with(2, `${Math.min(rootSizeWidth.current, Math.max(8, (rootSizeWidth.current - cx + `${toggleMenu ? 255 : 0}` - (rootBorder-2))))}px`)*/
                 /* %-Formula
                 .with(0, `${toggleMenu ? ((cx-255)/(rootSizeWidth.current/100)) : (cx)/(rootSizeWidth.current/100)}%`)
                 .with(2, `${toggleMenu ? (rootSizeWidth.current - cx + 255)/(rootSizeWidth.current/100) : (rootSizeWidth.current - cx)/(rootSizeWidth.current/100)}%`)
@@ -50,8 +48,8 @@ export default function useWindowResizer(
         setResizeRowData(prev =>
             prev
                 /* .with(index, value) replace value by index from array */
-                .with(0, `${Math.min((rootSizeHeight.current-6) ,Math.max(0 ,(cy-navHeight.current)))}px`) 
-                .with(2, `${Math.max(6 ,(rootSizeHeight.current - cy))}px`) 
+                .with(0, `${Math.max(0, Math.min(rootSizeHeight.current-6, (cy-(toggleMenu ? 255 : 0))))}px`)
+                .with(2, `${Math.min(rootSizeHeight.current-6, Math.max(0, (rootSizeHeight.current - cy)))}px`)
                 /* %-Formula
                 .with(0, `${(cy-navHeight.current)/(rootSizeHeight.current/100)}%`)
                 .with(2, `${(rootSizeHeight.current - cy + navHeight.current)/(rootSizeHeight.current/100)}%`)
@@ -66,8 +64,16 @@ export default function useWindowResizer(
         colResizeHandler(rect.x)
     }
 
+    function pointerEnd() {
+        /*
+          * by releasing the finger from the touchscreen, e.buttons remains 1.
+          * as for this reason, 
+        */
+        setResizeMode(null)
+    }
 
     function pointermove(e) {
+
         if (e.buttons !== 1 ) {
             setResizeMode(null)
             return
@@ -88,12 +94,19 @@ export default function useWindowResizer(
 
     /* Window Resize Handler */
     useEffect(() => {
+
         if (!resizeMode) return
 
 
         document.addEventListener('pointermove', pointermove)
+        /* Touchscreen  */
+        if (window.matchMedia('(pointer: coarse)').matches) { 
+            document.addEventListener('pointerup', pointerEnd);
+        }
+        
         return () => {
             document.removeEventListener('pointermove', pointermove)
+            document.removeEventListener('pointerup', pointermove)
         }
     }, [resizeMode])
 
@@ -116,10 +129,10 @@ export default function useWindowResizer(
         function resizeHandler() {
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(() => {
-                rootSizeWidth.current = document.querySelector('.window-root').offsetWidth
-                rootSizeHeight.current = document.querySelector('.window-root').offsetHeight
+                rootSizeWidth.current = windowRoot.current.offsetWidth
+                rootSizeHeight.current = windowRoot.current.offsetHeight
                 setResizeColData([((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px", "6px", ((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px"])
-                setResizeRowData([(rootSizeHeight.current/2)-3, "6px", (rootSizeHeight.current/2)-3])
+                setResizeRowData([(rootSizeHeight.current/2)-3+"px", "6px", (rootSizeHeight.current/2)-3+"px"])
                 setShowArrows([false, false])
             }, 150);
         }

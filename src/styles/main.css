@@ -115,17 +115,19 @@
   }
 }
 
+
 @keyframes leftClip {
   from {
     clip-path: ellipse(0% 0% at 50% 50%);
   }
-  40% {
-    clip-path: ellipse(15% 50% at 50% 50%);
+  30% {
+    clip-path: ellipse(20px 100px at 50% 50%);
   }
   to {
-    clip-path: ellipse(50% 100% at 50% 50%);
+    clip-path: ellipse(100px 100px at 50% 50%);
   }
 }
+
 
 @keyframes gradient-animation {
     from {

@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] 2026.12.09 
+
+### Added
+  - Syntax Highlighter @newst4rt
+    - Added: /src/components/CodeBlock/CodeBlock.jsx
+    - Added: /src/components/CodeBlock/Helper.jsx
+    - Added: /src/styles/codeblock.css
+    - Features: `Higlight HTML Code`
+
+### Changed
+  - Changed name in `package.json` 
+
+### Fixed
+  - Fixed keyframe animation from `intro`
+
+### Removed
+  - Removed highlightjs
+
+
 ## [0.2.2] 2026.12.08 ~ PRE-ALPHA
 
 ### Added
