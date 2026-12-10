@@ -3,40 +3,11 @@ import { htmlElements } from '/src/assets/HTML-Tags/FormElements'
 import { htmlAttributeDescription } from '/src/assets/HTML-Tags/DescriptionAttributes'
 
 import SpawnRow from '/src/components/SpawnRow/SpawnRow'
+import TabButtonHandler from '/src/components/WindowManager/TabButtonHandler.jsx'
 
-export default function SpawnWindow({id, tabTemplate, spawnedTab, setSpawnedTab, activeTab, setActiveTab, children, addClass, draggable, addScrollArrows = false, resizeMode = false ,hideClose}) {
+export default function SpawnWindow({id, tabTemplate, spawnedTab, setSpawnedTab, activeTab, setActiveTab, children, addClass, draggable, addScrollArrows = false, resizeMode = false, setChangeTabTitle, hideClose}) {
 
 
-    function TabButtonHandler(prop) {
-
-        const tabButtons = prop.buttons.map((x, ix) => (
-            <button 
-                key={x[1]}
-                type="button"
-                draggable={prop.draggable}
-                className={`self-center z-1 ${prop.buttonClass} ${ix == prop.stateActiveTab[0] ? "bg-[#171726] font-extrabold" : ""}`} 
-                onClick={() => prop.stateActiveTab[1](ix)}
-            >
-                <span className={prop.innerButtonTextClass}>{x[1]}</span>
-                {ix == prop.stateActiveTab[0] && !prop.hideClose ? 
-                <span 
-                    title="Close Tab" 
-                    aria-label="Close Tab"
-                    className="close-button z-2 pl-2 pr-1 text-size-[9px] hover:text-white font-bold" 
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        prop.stateActiveTab[1](prev => Math.max(0, prop.stateActiveTab[0] === (prop.stateSpawnedTab[0].length - (id === "playbrowser-tabs" ? 2 : 1)) ? prev - 1 : prev ))
-                        prop.stateSpawnedTab[1](prop.stateSpawnedTab[0].filter((item, index) => index !== ix))
-                    }} 
-                >
-                x
-                </span> 
-                : ""}
-            </button>
-        ))
-        
-        return tabButtons
-    }
 
     /* ... */
     useEffect(() => {
@@ -55,6 +26,8 @@ export default function SpawnWindow({id, tabTemplate, spawnedTab, setSpawnedTab,
     const tabBarMaxWidth = useRef(0)
     const tabBarCurrentWidth = useRef(0)
     const [ showArrow, setShowArrow ] = useState(false)
+    const [ tabChangeToggle, setTabChangeToggle ] = useState(false)
+
 
 
     return(
@@ -83,6 +56,7 @@ export default function SpawnWindow({id, tabTemplate, spawnedTab, setSpawnedTab,
                         draggable={draggable}
                         hideClose={id === "playbrowser-tabs" && spawnedTab.length < 3 || hideClose ? true : ""}
                         addScrollArrows={addScrollArrows}
+                        setChangeTabTitle={setChangeTabTitle}
                     />         
 
                     </div>

@@ -16,12 +16,14 @@ import ChangeWindowSizebyNavArrow from '/src/components/Helper/ChangeWindowSizeb
 
 /* Hooks */
 import useWindowResizer from '/src/hooks/useWindowResizer'
+import useWindowTabChanger from '/src/hooks/useWindowTabChanger'
 
 
 import '/src/components/SpawnRow.css'
 
 function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggleMenu}) {
 
+    /* Add Tab in Main Window */
     function addTab(index, value) {
         setToggleWindow(true);
         /* .some() – iterate trough a matrix and return each array */
@@ -32,6 +34,19 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
             const index = spawnedTab.findIndex(x => x.includes(value));
             setActiveTab(index);
         }
+    }
+
+    /* Add Tab for PlayBrowser */
+    function addSubTab(subLen) {
+
+        setSubActiveTabs(prevEle => [
+            ...prevEle.slice(0, -1),
+            [subLen, `PAGE-${subLen}`],
+            ["+", "+"]
+        ]);
+
+        setHtmlValue({...htmlValue, [`PAGE-${subLen}`]: "" })
+        setCssValue({...cssValue, [`PAGE-${subLen}`]: "" })
     }
 
     /* Save Session Handler */
@@ -64,6 +79,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
 
     /* Utils */
     const spawnBoxName = htmlElements.map((x) => x.name)
+    const [ changeTabTitle, setChangeTabTitle ] = useState(false) 
     const rootSizeWidth = useRef(0)
     const rootSizeHeight = useRef(0)
     const windowRoot = useRef(0)
@@ -73,6 +89,8 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
 
     /* Custom Hook */
     useWindowResizer(resizeMode, setResizeMode, resizeColData, setResizeColData, setResizeRowData, windowRoot, rootSizeWidth, rootSizeHeight, toggleMenu, toggleWindow, setShowArrows)
+    useWindowTabChanger(changeTabTitle, subActiveTabs, setSubActiveTabs, htmlValue, setHtmlValue, cssValue, setCssValue)
+
 
     /* Add new Tab */
     useEffect(() => {
@@ -85,12 +103,8 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
                     break
                 }
             }
+            addSubTab(subLen)
 
-            setSubActiveTabs(prevEle => [
-                ...prevEle.slice(0, -1),
-                [subLen, `PAGE-${subLen}`],
-                ["+", "+"]
-            ]);
         }
     }, [currentSubTab])
 
@@ -208,7 +222,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
                             activeTab={currentSubTab} setActiveTab={setCurrentSubTab}
                             draggable={true}
                             addScrollArrows={true} resizeMode={resizeMode}
-                            
+                            setChangeTabTitle={setChangeTabTitle}
                         >
                             <MonacoEditor
                                 htmlValue={htmlValue}
