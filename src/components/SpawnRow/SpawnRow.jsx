@@ -96,11 +96,11 @@ export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
         <>
             <div className={`${prop.id}-container`}>
                 <div className={`grid grid-cols-[2fr_3fr] text-left mb-5 mr-4 ${prop.id}`}>
-                    <div className="column-one flex text-center m-auto">
+                    <div className="column-one flex text-center m-auto min-w-[285px] justify-center">
                         {htmlElement}
                     </div>
                     <div className="column-two flex min-w-0 flex-grow-1">
-                        <CodeBlock displayCode={displayCode} />
+                        <CodeBlock id={prop.id} displayCode={displayCode} />
                         <button className="toggle-arrow w-auto ml-4 mr-1" onClick={initRow ? () => setActive(!active) : () => {setInitRow(true); setActive(!active)}}>
                             {active ? '▼' : '◀'}
                         </button>

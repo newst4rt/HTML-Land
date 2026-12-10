@@ -100,6 +100,9 @@
     background: var(--hover);
 }
 
+audio, video {
+    scale: 0.7;
+}
 
 /* Keyframes */
 
@@ -137,4 +140,11 @@
     to {
         background-position: 100% 50%;
     }
+}
+
+@media screen and (min-width: 600px) {
+  .elecb-row {
+    display: block;
+  }
+
 }
