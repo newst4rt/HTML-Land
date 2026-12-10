@@ -6,9 +6,11 @@ export default function TabButtonHandler(prop) {
 
     const tabButtons = prop.buttons.map((x, ix) => (
         prop.setChangeTabTitle && tabChangeToggle == x[1] ? (
-            <form key={x[1]} onSubmit={(e) => prop.setChangeTabTitle([e, prop.stateSpawnedTab, ix])}>
+            <form key={x[1]} onSubmit={(e) => {
+                e.preventDefault
+                prop.setChangeTabTitle([e, prop.stateSpawnedTab, ix])}}>
                 <input type="text" name="newTabName" size={Math.max(x[1].length, 1)} className="sub-formula-input mt-[2px] border-2 border-[var(--border)]" defaultValue={x[1]}/>
-                <input type="button" className="sub-formula-button mt-[2px] border-2 border-[var(--border)] rounded-sm hover:bg-[var(--hover)]" type="submit" value="✓"/>
+                <input type="button" className="sub-formula-button mt-[2px] border-2 border-[var(--border)] rounded-sm hover:bg-[var(--hover)]" value="✓"/>
             </form>
             ) : 
             
@@ -30,7 +32,7 @@ export default function TabButtonHandler(prop) {
                     className="close-button z-2 pl-2 pr-1 text-size-[9px] hover:text-white font-bold" 
                     onClick={(e) => {
                         e.stopPropagation();
-                        prop.stateActiveTab[1](prev => Math.max(0, prop.stateActiveTab[0] === (prop.stateSpawnedTab[0].length - (id === "playbrowser-tabs" ? 2 : 1)) ? prev - 1 : prev ))
+                        prop.stateActiveTab[1](prev => Math.max(0, prop.stateActiveTab[0] === (prop.stateSpawnedTab[0].length - (prop.id === "playbrowser-tabs" ? 2 : 1)) ? prev - 1 : prev ))
                         prop.stateSpawnedTab[1](prop.stateSpawnedTab[0].filter((item, index) => index !== ix))
                     }} 
                 >
