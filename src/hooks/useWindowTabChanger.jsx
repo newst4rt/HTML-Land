@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 
+
 export default function useWindowTabChanger(
     changeTabTitle,
     subActiveTabs,
@@ -22,7 +23,7 @@ export default function useWindowTabChanger(
         /* return when tab name has not changed */
         if ( _currentTab == _targetName ) return 
         /* .some() div into nested arrays */
-        if (subActiveTabs.some(x => /^${_currentTab}$/.test(x[1]))) return
+        if (subActiveTabs.some(x => new RegExp(`(^${_targetName}$)`).test(x[1]))) return
         const _currenHtml = htmlValue[_currentTab]
         const _currenCss = cssValue[_currentTab]
 
