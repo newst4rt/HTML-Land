@@ -1,6 +1,7 @@
 
 import '/src/styles/codeblock.css'
 import { openTag, closeTag, insertTag, insertStringAttribute, insertBoolAttributes, insertInnerHtml, splitTag } from './Helper'
+import { cloneElement } from 'react'
 
 
 function buildTag(value) {
@@ -22,16 +23,13 @@ function buildTag(value) {
     _result.push(closeTag())
 
     return (_result)
-
-
-
 }
 
 
 
 
 
-export default function CodeBlock({displayCode}) {
+export default function CodeBlock({id, displayCode}) {
 
     const re = /(<.*?>)/g;
     const arrayData = displayCode.split(re)
@@ -41,9 +39,8 @@ export default function CodeBlock({displayCode}) {
       *  ~ no nested arrays in the parent array. ~
     */
 
-    console.log(displayCode)
 
-    const result = arrayData
+    const _result = arrayData
     .filter(x => x.trim())
     .flatMap((x) => {
         if (/<.*>/.test(x)) {
@@ -54,15 +51,17 @@ export default function CodeBlock({displayCode}) {
             return insertInnerHtml(x)
         }
     })
+    /* map trough array and add in each one a key */
+    const result = _result.map((x, index) => (
+        cloneElement(x, {key: `cb-${index}-${id}`})
+    ))
 
     return (
-
-        <pre className="flex-grow overflow-y-auto m-auto bg-[var(--window-bg)] py-2 px-3 rounded-lg select-text">
+        <div className="flex-grow overflow-y-auto m-auto bg-[var(--window-bg)] py-2 px-3 rounded-lg select-text">
             <code>
             {result}
             </code>
-        </pre>
-
+        </div>
     )
 
 }
