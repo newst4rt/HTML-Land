@@ -15,14 +15,14 @@ export default function useWindowTabChanger(
         if (!changeTabTitle) return
 
         /* collect first all data we need */
+
         const [e, stateSpawnTab, ix] = changeTabTitle
         const _currentTab = stateSpawnTab[0][ix][1]
         const _targetName = e.target.elements[0].value
         /* return when tab name has not changed */
         if ( _currentTab == _targetName ) return 
-        console.log(subActiveTabs)
-        /* .some() dive into nested arrays */
-        if (subActiveTabs.some(x => x.includes(_currentTab))) return
+        /* .some() div into nested arrays */
+        if (subActiveTabs.some(x => /^${_currentTab}$/.test(x[1]))) return
         const _currenHtml = htmlValue[_currentTab]
         const _currenCss = cssValue[_currentTab]
 

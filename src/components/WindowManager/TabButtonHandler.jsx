@@ -7,10 +7,13 @@ export default function TabButtonHandler(prop) {
     const tabButtons = prop.buttons.map((x, ix) => (
         prop.setChangeTabTitle && tabChangeToggle == x[1] ? (
             <form key={x[1]} onSubmit={(e) => {
-                e.preventDefault
-                prop.setChangeTabTitle([e, prop.stateSpawnedTab, ix])}}>
+                e.preventDefault()
+                prop.setChangeTabTitle([e, prop.stateSpawnedTab, ix])
+                setTabChangeToggle(false)
+            }}
+            >   
                 <input type="text" name="newTabName" size={Math.max(x[1].length, 1)} className="sub-formula-input mt-[2px] border-2 border-[var(--border)]" defaultValue={x[1]}/>
-                <input type="button" className="sub-formula-button mt-[2px] border-2 border-[var(--border)] rounded-sm hover:bg-[var(--hover)]" value="✓"/>
+                <input type="submit" className="sub-formula-button mt-[2px] border-2 border-[var(--border)] rounded-sm hover:bg-[var(--hover)]" value="✓"/>
             </form>
             ) : 
             
