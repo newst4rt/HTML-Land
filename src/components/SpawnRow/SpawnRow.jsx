@@ -95,7 +95,7 @@ export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
     return(
         <>
             <div className={`${prop.id}-container`}>
-                <div className={`@sm:grid @sm:grid-cols-[2fr_3fr] @<sm:block text-left mb-5 mr-4 ${prop.id}`}>
+                <div className={`sm:grid sm:grid-cols-[2fr_3fr] <sm:block text-left mb-5 mr-4 ${prop.id}`}>
                     <div className="column-one flex text-center m-auto min-w-[285px] justify-center">
                         {htmlElement}
                     </div>
