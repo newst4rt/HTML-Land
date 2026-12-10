@@ -96,7 +96,7 @@ export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
         <>
             <div className={`${prop.id}-container`}>
                 <div className={`sm:grid sm:grid-cols-[2fr_3fr] <sm:block text-left mb-5 mr-4 ${prop.id}`}>
-                    <div className="column-one flex text-center m-auto min-w-[285px] justify-center">
+                    <div className="column-one flex text-center m-auto min-w-[285px] justify-center my-9">
                         {htmlElement}
                     </div>
                     <div className="column-two flex min-w-0 flex-grow-1">
@@ -107,8 +107,8 @@ export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
                     </div>
                 </div>
                 {initRow ? (
-                <div className={`grid-row grid grid-cols-[2fr_minmax(0,_3fr)] text-[1em]  mr-1 ${prop.id} ${active ? '' : 'hidden'}`}>
-                    <div className="empty-column-1"></div>
+                <div className={`sm:grid-row sm:grid sm:grid-cols-[2fr_minmax(0,_3fr)] text-[1em]  mr-1 ml-5 ${prop.id} ${active ? '' : 'hidden'}`}>
+                    <div className="empty-column-1 <sm:hidden"></div>
                         <div className="data-column-2 flex flex-col gap-1">
                             <form>
                                 <label className="exp-title t-subspawn">HTML ATTRIBUTES</label>

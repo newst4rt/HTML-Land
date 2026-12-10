@@ -57,7 +57,7 @@ export default function CodeBlock({id, displayCode}) {
     ))
 
     return (
-        <div className="flex-grow overflow-y-auto m-auto bg-[var(--window-bg)] py-2 px-3 rounded-lg select-text">
+        <div className="flex-grow overflow-y-auto m-auto bg-[var(--window-bg)] py-2 px-3 rounded-lg select-text <sm:ml-[20px]">
             <code>
             {result}
             </code>
