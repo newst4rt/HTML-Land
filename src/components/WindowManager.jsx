@@ -67,6 +67,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
     const [ resizeColData, setResizeColData ] = useState(saved.resizeColData ?? ["0.5fr", "6px", "0.5fr"])
     const [ resizeRowData, setResizeRowData ] = useState(saved.resizeRowData ?? ["0.5fr", "6px", "0.5fr"])
     const [ showTabArrow, setTabShowArrow ] = useState(saved.showTabArrow ?? false)
+    const [ toggleMobileLayout , setToggleMobileLayout ] = useState(false)
 
     /* PlayBrowser & Monaco Editor */
     const [htmlValue, setHtmlValue] = useState(saved.htmlValue ?? {"PAGE-1" : defaultHTML, "PAGE-2": ""})
@@ -78,6 +79,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
     const [moActiveTab, setMoActiveTab] = useState(0)
 
     /* Utils */
+    const refMainWindow = useRef(null)
     const spawnBoxName = htmlElements.map((x) => x.name)
     const [ changeTabTitle, setChangeTabTitle ] = useState(false) 
     
@@ -94,7 +96,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
 
 
     /* Custom Hook */
-    useWindowResizer(resizeMode, setResizeMode, resizeColData, setResizeColData, setResizeRowData, windowRoot, rootSizeWidth, rootSizeHeight, windowWidth, toggleMenu, toggleWindow, setShowArrows)
+    useWindowResizer(resizeMode, setResizeMode, resizeColData, setResizeColData, setResizeRowData, refMainWindow, windowRoot, rootSizeWidth, rootSizeHeight, windowWidth, toggleMenu, toggleWindow, setToggleMobileLayout, setShowArrows)
     useWindowTabChanger(changeTabTitle, subActiveTabs, setSubActiveTabs, htmlValue, setHtmlValue, cssValue, setCssValue)
 
 
@@ -160,6 +162,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
                 <div ref={windowRoot} className={`window-root min-h-0 min-w-0 z-1 grid bg-winman w-full ${resizeMode ? " resize-event" : "pointer-events-auto"}`} style={{gridTemplateColumns: resizeColData.join(" ")}}>
                     <SpawnWindow
                         id="spawnrow"
+                        addRef={refMainWindow}
                         tabTemplate="column"
                         spawnedTab={spawnedTab} setSpawnedTab={setSpawnedTab}
                         activeTab={activeTab} setActiveTab={setActiveTab}
@@ -176,7 +179,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
                       </div>
                       <br />
                         {htmlElements[spawnedTab[activeTab][0]].elements.map((x) => (
-                            <SpawnRow key={x.id} prop={x} attDesc={htmlAttributeDescription} deleteLocalStorage={deleteLocalStorage} />
+                            <SpawnRow key={x.id} prop={x} attDesc={htmlAttributeDescription} toggleMobileLayout={toggleMobileLayout} deleteLocalStorage={deleteLocalStorage} />
                         ))}
                       <br /><br />
                     </div>

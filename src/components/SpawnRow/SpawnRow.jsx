@@ -33,7 +33,7 @@ function SpawnRowBoolAttribute({id, htmlAttributes, boolAtt, setBoolAtt}) {
     )
 }
 
-export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
+export default function SpawnRow({prop, attDesc, toggleMobileLayout, deleteLocalStorage}) {
     const key = `spawnrow:${prop.id}`;
 
     const saved = useMemo(() => {
@@ -95,7 +95,7 @@ export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
     return(
         <>
             <div className={`${prop.id}-container`}>
-                <div className={`sm:grid sm:grid-cols-[2fr_3fr] <sm:block text-left mb-5 mr-4 ${prop.id}`}>
+                <div className={`${toggleMobileLayout ? "block ml-5" : "grid grid-cols-[2fr_3fr]"} text-left mb-5 mr-4 ${prop.id}`}>
                     <div className="column-one flex text-center m-auto min-w-[285px] justify-center my-9">
                         {htmlElement}
                     </div>
@@ -107,7 +107,7 @@ export default function SpawnRow({prop, attDesc, deleteLocalStorage}) {
                     </div>
                 </div>
                 {initRow ? (
-                <div className={`sm:grid-row sm:grid sm:grid-cols-[2fr_minmax(0,_3fr)] text-[1em]  mr-1 ml-5 ${prop.id} ${active ? '' : 'hidden'}`}>
+                <div className={`${toggleMobileLayout ? "" : "grid-row grid grid-cols-[2fr_minmax(0,_3fr)]"} text-[1em]  mr-1 ml-5 ${prop.id} ${active ? '' : 'hidden'}`}>
                     <div className="empty-column-1 <sm:hidden"></div>
                         <div className="data-column-2 flex flex-col gap-1">
                             <form>

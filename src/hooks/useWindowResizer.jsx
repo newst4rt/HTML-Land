@@ -6,12 +6,14 @@ export default function useWindowResizer(
     resizeColData,
     setResizeColData,
     setResizeRowData,
+    refMainWindow,
     windowRoot,
     rootSizeWidth,
     rootSizeHeight,
     windowWidth,
     toggleMenu,
     toggleWindow,
+    setToggleMobileLayout,
     setShowArrows
 ) {
 
@@ -30,7 +32,7 @@ export default function useWindowResizer(
             if (cx > (rootSizeWidth.current*0.10) && cx < (rootSizeWidth.current*0.88) && setShowArrows([false, false])) return 
         }
         navArrowResizeHandler(cx)
-
+        toggleLayoutHandler()
         setResizeColData(prev =>
             prev
                 /* .with(index, value) replace value by index from array */
@@ -45,8 +47,17 @@ export default function useWindowResizer(
         
     }
 
+    function toggleLayoutHandler() {
+        if (refMainWindow.current.offsetWidth > 800) {
+            setToggleMobileLayout(false)
+        } else {
+            setToggleMobileLayout(true)
+        }
 
-    function handleNavWindowSize(resizeColData) {
+
+    }
+
+    function handleNavWindowSize() {
         
         /* get percentage from left and right window */
         const _colleft = (parseFloat(resizeColData[0]))/(rootSizeWidth.current / 100)
@@ -55,7 +66,6 @@ export default function useWindowResizer(
         /* refresh root window size */
         
         rootSizeWidth.current += (toggleMenu ? -255 : 255)
-        console.log(`${(rootSizeWidth.current*(_colleft/100))}px`)
         /* insert */
         setResizeColData(prev =>
             prev
@@ -101,13 +111,13 @@ export default function useWindowResizer(
     useEffect(() => {
 
         navHeight.current = window.document.querySelector('nav').offsetHeight
+        toggleLayoutHandler()
     }, [])
 
     /* Window Resize Handler */
     useEffect(() => {
 
         if (!resizeMode) return
-
 
         document.addEventListener('pointermove', pointermove)
         /* Touchscreen  */
@@ -143,6 +153,7 @@ export default function useWindowResizer(
                 rootSizeWidth.current = windowRoot.current.offsetWidth
                 rootSizeHeight.current = windowRoot.current.offsetHeight
                 windowWidth.current = ((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3
+                toggleLayoutHandler()
                 setResizeColData([((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px", "6px", ((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px"])
                 setResizeRowData([(rootSizeHeight.current/2)-3+"px", "6px", (rootSizeHeight.current/2)-3+"px"])
                 setShowArrows([false, false])

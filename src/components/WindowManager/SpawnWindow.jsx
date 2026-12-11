@@ -5,7 +5,7 @@ import { htmlAttributeDescription } from '/src/assets/HTML-Tags/DescriptionAttri
 import SpawnRow from '/src/components/SpawnRow/SpawnRow'
 import TabButtonHandler from '/src/components/WindowManager/TabButtonHandler.jsx'
 
-export default function SpawnWindow({id, tabTemplate, spawnedTab, setSpawnedTab, activeTab, setActiveTab, children, addClass, draggable, addScrollArrows = false, resizeMode = false, setChangeTabTitle, hideClose}) {
+export default function SpawnWindow({id, tabTemplate, spawnedTab, setSpawnedTab, activeTab, setActiveTab, children, addClass, addRef, draggable, addScrollArrows = false, resizeMode = false, setChangeTabTitle, hideClose}) {
 
 
 
@@ -31,7 +31,10 @@ export default function SpawnWindow({id, tabTemplate, spawnedTab, setSpawnedTab,
 
 
     return(
-            <div className={`rewindow-container bg-default overflow-hidden ${" " + addClass} ${tabTemplate === "column" ? "flex-col" : tabTemplate === "row" ? "flex-row" : ""}`}>
+            <div 
+                ref={addRef && addRef}
+                className={`rewindow-container bg-default overflow-hidden ${" " + addClass} ${tabTemplate === "column" ? "flex-col" : tabTemplate === "row" ? "flex-row" : ""}`}
+            >
                 { spawnedTab && /* Tabbar */
                 <div className={`rewindow-tab-bar ${id} ${addScrollArrows ? "arrow-on" : ""} flex bg-[#1E1E1E] text-left flex w-full h-[32px] sticky top-0`}>
                     { addScrollArrows &&
