@@ -80,15 +80,21 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
     /* Utils */
     const spawnBoxName = htmlElements.map((x) => x.name)
     const [ changeTabTitle, setChangeTabTitle ] = useState(false) 
+    
+     /* Viewport Size */
     const rootSizeWidth = useRef(0)
     const rootSizeHeight = useRef(0)
+    
+     /* Width from Main Window */
+    const windowWidth = useRef(0)
+
     const windowRoot = useRef(0)
 
     const [showArrows, setShowArrows] = useState([false, false])
 
 
     /* Custom Hook */
-    useWindowResizer(resizeMode, setResizeMode, resizeColData, setResizeColData, setResizeRowData, windowRoot, rootSizeWidth, rootSizeHeight, toggleMenu, toggleWindow, setShowArrows)
+    useWindowResizer(resizeMode, setResizeMode, resizeColData, setResizeColData, setResizeRowData, windowRoot, rootSizeWidth, rootSizeHeight, windowWidth, toggleMenu, toggleWindow, setShowArrows)
     useWindowTabChanger(changeTabTitle, subActiveTabs, setSubActiveTabs, htmlValue, setHtmlValue, cssValue, setCssValue)
 
 

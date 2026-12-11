@@ -9,6 +9,7 @@ export default function useWindowResizer(
     windowRoot,
     rootSizeWidth,
     rootSizeHeight,
+    windowWidth,
     toggleMenu,
     toggleWindow,
     setShowArrows
@@ -21,7 +22,6 @@ export default function useWindowResizer(
 
 
     
-
     function colResizeHandler(cx) {
 
         function navArrowResizeHandler(cx) {
@@ -35,33 +35,44 @@ export default function useWindowResizer(
             prev
                 /* .with(index, value) replace value by index from array */
 
-                .with(0, `${Math.max(0, Math.min(rootSizeWidth.current-rootBorder, (cx-(toggleMenu ? 255 : 0))))}px`)
-                .with(2, `${Math.min(rootSizeWidth.current, Math.max(8, (rootSizeWidth.current - cx + (toggleMenu ? 255 : 0) - (rootBorder-2))))}px`)
+                .with(0, `${Math.max(0, Math.min(rootSizeWidth.current-rootBorder,(cx)))}px`)
+                .with(2, `${Math.min(rootSizeWidth.current, Math.max(8, (rootSizeWidth.current - cx - (rootBorder-2))))}px`)
                 /* %-Formula
                 .with(0, `${toggleMenu ? ((cx-255)/(rootSizeWidth.current/100)) : (cx)/(rootSizeWidth.current/100)}%`)
                 .with(2, `${toggleMenu ? (rootSizeWidth.current - cx + 255)/(rootSizeWidth.current/100) : (rootSizeWidth.current - cx)/(rootSizeWidth.current/100)}%`)
                 */
         )
+        
+    }
+
+
+    function handleNavWindowSize(resizeColData) {
+        
+        /* get percentage from left and right window */
+        const _colleft = (parseFloat(resizeColData[0]))/(rootSizeWidth.current / 100)
+        const _colright = (parseFloat(resizeColData[2]))/(rootSizeWidth.current / 100)
+        
+        /* refresh root window size */
+        
+        rootSizeWidth.current += (toggleMenu ? -255 : 255)
+        console.log(`${(rootSizeWidth.current*(_colleft/100))}px`)
+        /* insert */
+        setResizeColData(prev =>
+            prev
+
+                .with(0, `${(rootSizeWidth.current*(_colleft/100))}px`)
+                .with(2, `${(rootSizeWidth.current*(_colright/100))}px`)
+
+            )
     }
 
     function rowResizeHandler(cy) {
         setResizeRowData(prev =>
             prev
                 /* .with(index, value) replace value by index from array */
-                .with(0, `${Math.max(0, Math.min(rootSizeHeight.current-6, (cy-(toggleMenu ? 255 : 0))))}px`)
-                .with(2, `${Math.min(rootSizeHeight.current-6, Math.max(0, (rootSizeHeight.current - cy)))}px`)
-                /* %-Formula
-                .with(0, `${(cy-navHeight.current)/(rootSizeHeight.current/100)}%`)
-                .with(2, `${(rootSizeHeight.current - cy + navHeight.current)/(rootSizeHeight.current/100)}%`)
-                */
+                .with(0, `${Math.max(0, Math.min(rootSizeHeight.current-navHeight.current, (cy-navHeight.current)))}px`)
+                .with(2, `${Math.min(rootSizeHeight.current-navHeight.current, Math.max(0, (rootSizeHeight.current - cy )))}px`)
         )
-    }
-
-    function manualColResize() {
-        const element = document.querySelector(".window-split.column");
-        const rect = element.getBoundingClientRect();
-        rootSizeWidth.current = document.querySelector('.window-root').offsetWidth /*- (toggleMenu ? 255 : 0)*/
-        colResizeHandler(rect.x)
     }
 
     function pointerEnd() {
@@ -79,7 +90,7 @@ export default function useWindowResizer(
             return
         }
         if (resizeMode === 'col') {
-            colResizeHandler(e.clientX)
+            colResizeHandler(e.clientX - (toggleMenu ? 255 : 0))
 
         }
         if (resizeMode === 'row') {
@@ -112,8 +123,8 @@ export default function useWindowResizer(
 
     useEffect(() => {
         if (!toggleWindow) return
-
-        manualColResize()
+        /*rootSizeWidth.current += (toggleMenu ? -255 : 255) */
+        handleNavWindowSize(resizeColData)
 
     }, [toggleMenu])
 
@@ -131,6 +142,7 @@ export default function useWindowResizer(
             resizeTimeout = setTimeout(() => {
                 rootSizeWidth.current = windowRoot.current.offsetWidth
                 rootSizeHeight.current = windowRoot.current.offsetHeight
+                windowWidth.current = ((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3
                 setResizeColData([((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px", "6px", ((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px"])
                 setResizeRowData([(rootSizeHeight.current/2)-3+"px", "6px", (rootSizeHeight.current/2)-3+"px"])
                 setShowArrows([false, false])
