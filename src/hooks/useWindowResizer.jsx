@@ -48,10 +48,10 @@ export default function useWindowResizer(
     }
 
     function toggleLayoutHandler() {
-        if (refMainWindow.current.offsetWidth > 800) {
-            setToggleMobileLayout(false)
-        } else {
+        if (refMainWindow?.current?.offsetWidth < 800) {
             setToggleMobileLayout(true)
+        } else {
+            setToggleMobileLayout(false)
         }
 
 
