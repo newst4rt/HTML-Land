@@ -18,8 +18,9 @@ import ChangeWindowSizebyNavArrow from '/src/components/Helper/ChangeWindowSizeb
 import useWindowResizer from '/src/hooks/useWindowResizer'
 import useWindowTabChanger from '/src/hooks/useWindowTabChanger'
 
-
 import '/src/components/SpawnRow.css'
+
+const initSizeData = ["0.5fr", "6px", "0.5fr"]
 
 function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggleMenu}) {
 
@@ -64,8 +65,8 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
 
     /* Window Resizer */
     const [ resizeMode, setResizeMode ] = useState(saved.resizeMode ?? false)
-    const [ resizeColData, setResizeColData ] = useState(saved.resizeColData ?? ["0.5fr", "6px", "0.5fr"])
-    const [ resizeRowData, setResizeRowData ] = useState(saved.resizeRowData ?? ["0.5fr", "6px", "0.5fr"])
+    const [ resizeColData, setResizeColData ] = useState(saved.resizeColData ?? initSizeData)
+    const [ resizeRowData, setResizeRowData ] = useState(saved.resizeRowData ?? initSizeData)
     const [ showTabArrow, setTabShowArrow ] = useState(saved.showTabArrow ?? false)
     const [ toggleMobileLayout , setToggleMobileLayout ] = useState(false)
 
@@ -86,9 +87,6 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
      /* Viewport Size */
     const rootSizeWidth = useRef(0)
     const rootSizeHeight = useRef(0)
-    
-     /* Width from Main Window */
-    const windowWidth = useRef(0)
 
     const windowRoot = useRef(0)
 
@@ -96,7 +94,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
 
 
     /* Custom Hook */
-    useWindowResizer(resizeMode, setResizeMode, resizeColData, setResizeColData, setResizeRowData, refMainWindow, windowRoot, rootSizeWidth, rootSizeHeight, windowWidth, toggleMenu, toggleWindow, setToggleMobileLayout, setShowArrows)
+    useWindowResizer(spawnedTab, resizeMode, setResizeMode, resizeColData, setResizeColData, setResizeRowData, refMainWindow, windowRoot, rootSizeWidth, rootSizeHeight, toggleMenu, toggleWindow, setToggleMobileLayout, setToggleWindow, setShowArrows)
     useWindowTabChanger(changeTabTitle, subActiveTabs, setSubActiveTabs, htmlValue, setHtmlValue, cssValue, setCssValue)
 
 
@@ -115,11 +113,6 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
 
         }
     }, [currentSubTab])
-
-    /* round nav bar || toggle close button after loading from session */
-    useEffect(() => {
-        spawnedTab.length === 0 ? setToggleWindow(false) : setToggleWindow(true)
-    }, [spawnedTab, ""])
 
     /* useLayoutEffect executes after dom-commit and before browser-paint */
     useLayoutEffect(() => {
