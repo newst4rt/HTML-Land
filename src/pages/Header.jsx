@@ -56,7 +56,7 @@ export default function Header({toggleWindow, deleteLocalStorage, setToggleMenu}
                     */}
                     
                     {!toggleWindow &&
-                    <div className="nav-support flex flex-row-reverse mr-20 ">
+                    <div className="nav-support flex flex-row-reverse mr-[6vw] ">
                         <a target="_blank" rel="noopener noreferrer" className="github-ref justify-self-end nav-element ml-4" href="https://github.com/newst4rt/HTML-Land">
                             {/* Icon from Material Design Icons by Pictogrammers - https://github.com/Templarian/MaterialDesign/blob/master/LICENSE  */}
                             <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24">

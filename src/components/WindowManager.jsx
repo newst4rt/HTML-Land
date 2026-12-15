@@ -187,7 +187,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
                     <div className={`flex flex-col ${!showArrows[0] && !showArrows[1] ? "relative" : ""}`}>
                         {/* tip: using in parent container absolute, and in child relative it release the space from his relative position.*/}
                         <div className={`arrow-sizer absolute ${!showArrows[0] && !showArrows[1] ? "top-[-28px] left-[-24px]" : ""}`}> 
-                            <a className={`nav-tag left headline-logo text-[1.85em] mb-0.35 mr-3 ml-auto cursor-move 
+                            <a className={`nav-tag left headline-logo text-[27px] mb-0.35 mr-3 ml-auto cursor-move 
                                 ${showArrows[0] || showArrows[1] ? 
                                     !showArrows[0] && showArrows[1] 
                                         ? "absolute left-[87vw] bottom-[1px] transform -translate-x-1/2 translate-y-0"
@@ -198,10 +198,10 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
                             </a>
 
                             {/* <a className="nav-tag headline-logo backslash ml-3 ">/  </a> */}
-                            <a className={`nav-tag right headline-logo text-[1.85em] mb-0.35 mx-2 cursor-move 
+                            <a className={`nav-tag right headline-logo text-[27px] mb-0.35 mx-2 cursor-move 
                                 ${showArrows[0] || showArrows[1] ? 
                                     !showArrows[1] && showArrows[0] 
-                                        ? "absolute top-[-29px] left-[10vw]" 
+                                        ? "absolute top-[-29px] left-[70px]" 
                                         : "disabled" 
                                 : ""}`} 
                                 onClick={() => ChangeWindowSizebyNavArrow("right", rootSizeWidth, resizeColData, setShowArrows, setResizeColData)} >
