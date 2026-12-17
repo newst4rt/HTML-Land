@@ -205,10 +205,10 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
                         </div>
                     </div>
 
-                    <div className="grid" style={{gridTemplateRows: resizeRowData.join(" ")}}>
+                    <div className="grid " style={{gridTemplateRows: resizeRowData.join(" ")}}>
                         <SpawnWindow
                         id="playbrowser"
-                        addClass="playbrowser-container"
+                        addClass="playbrowser-container mr-1 mt-1 shadow-win"
                         >
                             <PlayBrowser htmlValue={htmlValue[subActiveTabs[currentSubTab][1]]} cssValue={cssValue[subActiveTabs[currentSubTab][1]]} />
                         </SpawnWindow>  

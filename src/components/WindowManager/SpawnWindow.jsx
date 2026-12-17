@@ -9,7 +9,7 @@ export default function SpawnWindow({id, tabTemplate, spawnedTab, setSpawnedTab,
 
 
 
-    /* ... */
+    /* Tab Bar Scroll Arrows */
     useEffect(() => {
         if (!addScrollArrows || resizeMode !== null && spawnedTab?.length <= 1) return
 
@@ -39,7 +39,7 @@ export default function SpawnWindow({id, tabTemplate, spawnedTab, setSpawnedTab,
                 <div className={`rewindow-tab-bar ${id} ${addScrollArrows ? "arrow-on" : ""} flex bg-[#1E1E1E] text-left flex w-full h-[32px] sticky top-0`}>
                     { addScrollArrows &&
                     <button 
-                        className={`rewindow-tab-controller font-bold left px-2 ${showArrow ? "enabled" : "disabled"}`}
+                        className={`rewindow-tab-controller font-bold left px-2 h-full ${showArrow ? "enabled" : "disabled"}`}
                         onClick={(x) => {
                             x.currentTarget.nextSibling.scrollBy({left: -120, behavior: 'smooth'});
                         }}
@@ -65,7 +65,7 @@ export default function SpawnWindow({id, tabTemplate, spawnedTab, setSpawnedTab,
                     </div>
                     { addScrollArrows &&
                     <div 
-                        className={`rewindow-tab-controller right px-2 font-bold ml-auto ${showArrow ? "enabled" : "disabled"}`}
+                        className={`rewindow-tab-controller right px-2 font-bold ml-auto h-full ${showArrow ? "enabled" : "disabled"}`}
                         onClick={(x) => {
                             x.currentTarget.previousSibling.scrollBy({left: 120, behavior: 'smooth'});
                         }}
@@ -76,7 +76,7 @@ export default function SpawnWindow({id, tabTemplate, spawnedTab, setSpawnedTab,
 
                 </div>
                 }
-                <div className="rewindow-window-body flex-1 overflow-auto h-full ">
+                <div className="rewindow-window-body flex-1 overflow-auto h-full border border-t-[var(--border)] border-[1px]">
                     {children}
                     
                 </div>
