@@ -78,7 +78,7 @@ export default function SpawnRowAttribute({idx, inputs, inputValue, inputSection
 
     return(
         <>
-            <div className={`form-row min-h-6 ${isRemoving ? 'removing ' : ''}${idx === inputs.length-1 && isAdding ? 'isNew' : ''}`} onAnimationEnd={(e) => {handleAnimationEnd({e})}} >
+            <div className={`form-row flex flex-nowrap min-h-6 ${isRemoving ? 'removing ' : ''}${idx === inputs.length-1 && isAdding ? 'isNew' : ''}`} onAnimationEnd={(e) => {handleAnimationEnd({e})}} >
                 <button type="button" className={`${inputSection}-attribute bt-exp`} onClick={() => spawnExplanationForAttributes(inputSection)}>{explainAttribute ? "❌" : "❓"}</button>
 
                 <label><select className="h-full border mr-1 border border-[var(--border)] rounded-[3px] bg-[transparent] px-2 font-semibold min-h-[27px] min-w-[80px] text-center" size="1" value={inputSection ?? ""} onChange={(e) => updateInput(idx, "inputSection", e.target.value)}
