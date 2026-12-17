@@ -1,6 +1,4 @@
-import { useEffect, useRef, useMemo } from 'react'
-
-const navLeftWidth = 255
+import { useEffect, useRef, useMemo, useLayoutEffect } from 'react'
 
 export default function useWindowResizer(
     spawnedTab,
@@ -50,14 +48,16 @@ export default function useWindowResizer(
         }
     }
 
-    function handleNavWindowSize() {
-        
+    function windowResizeHandler() {
+
+        const _total = resizeColData.reduce((accumulator, currentValue) => accumulator + parseFloat(currentValue), 0);
         /* get percentage from left and right window */
-        const _colleft = (parseFloat(resizeColData[0]))/(rootSizeWidth.current / 100)
-        const _colright = (parseFloat(resizeColData[2]))/(rootSizeWidth.current / 100)
+        const _colleft = (parseFloat(resizeColData[0]))/(_total / 100)
+        const _colright = (parseFloat(resizeColData[2]))/(_total / 100)
         
         /* refresh root window size */
-        rootSizeWidth.current = windowRoot.current ? windowRoot.current.offsetWidth : window.innerWidth
+        rootSizeWidth.current = window.innerWidth - (toggleMenu ? "255" : "0")
+
         /* insert */
         setResizeColData(prev =>
             prev
@@ -75,10 +75,6 @@ export default function useWindowResizer(
         )
     }
 
-    function pointerEnd() {
-        setResizeMode(null)
-    }
-
     function pointermove(e) {
 
         if (e.buttons !== 1 ) {
@@ -94,12 +90,6 @@ export default function useWindowResizer(
         }
     }
 
-    useEffect(() => {
-
-        navHeight.current = window.document.querySelector('nav').offsetHeight
-        toggleLayoutHandler()
-
-    }, [])
 
     /* Window Resize Handler */
     useEffect(() => {
@@ -109,7 +99,7 @@ export default function useWindowResizer(
         /* Touchscreen  */
         if (window.matchMedia('(pointer: coarse)').matches) { 
             /* by releasing the finger from the touchscreen, e.buttons remains 1. */
-            document.addEventListener('pointerup', pointerEnd);
+            document.addEventListener('pointerup', (() => setResizeMode(null)));
         }
         
         return () => {
@@ -118,31 +108,8 @@ export default function useWindowResizer(
         }
     }, [resizeMode])
 
-    useEffect(() => {
-        if (!toggleWindow) return
-        /*rootSizeWidth.current += (toggleMenu ? -255 : 255) */
-        handleNavWindowSize(resizeColData)
 
-    }, [toggleMenu])
-
-    /* round nav bar || toggle close button after loading from session */
-    useEffect(() => {
-        if (spawnedTab.length === 0) {
-            setToggleWindow(false)
-            if (!toggleMenu && toggleWindow) {
-                handleNavWindowSize()
-                rootSizeWidth.current -= 255
-            }
-
-        } else {
-            setToggleWindow(true)
-            if (spawnedTab.length === 1) {
-                handleNavWindowSize()
-            }
-        }
-    }, [spawnedTab, ""])
-
-    /* rollback when browser window has been resized. */
+    /* Window Browser Resize Handler. */
     useEffect(() => {
         /* 
         * setTimeout() => {code}, <timeout>)
@@ -154,18 +121,11 @@ export default function useWindowResizer(
         function resizeHandler() {
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(() => {
-                if (windowRoot.current) { /* check whether ref has a valid reference to a jsx element */
-                    rootSizeWidth.current = windowRoot.current.offsetWidth
-                    rootSizeHeight.current = windowRoot.current.offsetHeight
-                    toggleLayoutHandler()
-                    setResizeColData([((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px", "6px", ((rootSizeWidth.current-(toggleMenu ? 127.5 : 0))/2)-3+"px"])
-                    setResizeRowData([(rootSizeHeight.current/2)-3+"px", "6px", (rootSizeHeight.current/2)-3+"px"])
-                    setShowArrows([false, false])
-                }
+                windowResizeHandler()
+                toggleLayoutHandler()
             }, 150);
         }
 
-        toggleLayoutHandler()
         let resizeTimeout;
         window.addEventListener('resize', resizeHandler)
 
@@ -173,5 +133,39 @@ export default function useWindowResizer(
             window.removeEventListener('resize', resizeHandler)
         }
 
+    }, [windowResizeHandler, ""])
+    
+
+    useLayoutEffect(() => {
+        navHeight.current = window.document.querySelector('nav').offsetHeight
+        toggleLayoutHandler()
     }, [])
+
+
+
+    useLayoutEffect(() => {
+        if (!toggleWindow) return
+        /*rootSizeWidth.current += (toggleMenu ? -255 : 255) */
+        windowResizeHandler()
+
+    }, [toggleMenu])
+
+    /* round nav bar || toggle close button after loading from session */
+    useLayoutEffect(() => {
+        if (spawnedTab.length === 0) {
+            setToggleWindow(false)
+            if (!toggleMenu && toggleWindow) {
+                windowResizeHandler()
+                rootSizeWidth.current -= 255
+            }
+
+        } else {
+            setToggleWindow(true)
+            if (spawnedTab.length === 1) {
+                windowResizeHandler()
+            }
+        }
+    }, [spawnedTab, ""])
+
+
 }
