@@ -52,7 +52,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
 
     /* Save Session Handler */
     function saveLocalStorage() {
-      !deleteLocalStorage.current && localStorage.setItem("pi", JSON.stringify({ spawnedTab, activeTab, resizeMode, resizeColData, resizeRowData, showTabArrow, htmlValue, cssValue, toggleWindow, showArrows, currentSubTab, subActiveTabs, moActiveTab }));
+      !deleteLocalStorage.current && localStorage.setItem("pi", saveData.current);
     }
 
     /* Load Session */
@@ -64,6 +64,7 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
     const [ activeTab, setActiveTab ] = useState(saved.activeTab ?? 0)
 
     /* Window Resizer */
+    const initResizer = useRef(saved.initResizer ?? false)
     const [ resizeMode, setResizeMode ] = useState(saved.resizeMode ?? false)
     const [ resizeColData, setResizeColData ] = useState(saved.resizeColData ?? initSizeData)
     const [ resizeRowData, setResizeRowData ] = useState(saved.resizeRowData ?? initSizeData)
@@ -87,14 +88,14 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
      /* Viewport Size */
     const rootSizeWidth = useRef(0)
     const rootSizeHeight = useRef(0)
-
     const windowRoot = useRef(0)
+    const saveData = useRef(null)
 
     const [showArrows, setShowArrows] = useState([false, false])
 
 
     /* Custom Hook */
-    useWindowResizer(spawnedTab, resizeMode, setResizeMode, resizeColData, setResizeColData, setResizeRowData, refMainWindow, windowRoot, rootSizeWidth, rootSizeHeight, toggleMenu, toggleWindow, setToggleMobileLayout, setToggleWindow, setShowArrows)
+    useWindowResizer(spawnedTab, resizeMode, setResizeMode, resizeColData, resizeRowData, setResizeColData, setResizeRowData, refMainWindow, windowRoot, rootSizeWidth, rootSizeHeight, toggleMenu, toggleWindow, setToggleMobileLayout, setToggleWindow, setShowArrows, initResizer)
     useWindowTabChanger(changeTabTitle, subActiveTabs, setSubActiveTabs, htmlValue, setHtmlValue, cssValue, setCssValue)
 
 
@@ -114,23 +115,19 @@ function WindowManager({setToggleWindow, deleteLocalStorage, toggleWindow, toggl
         }
     }, [currentSubTab])
 
-    /* useLayoutEffect executes after dom-commit and before browser-paint */
-    useLayoutEffect(() => {
-        rootSizeWidth.current = window.innerWidth;
-        rootSizeHeight.current = window.innerHeight;
-        spawnedTab.length === 0 && (rootSizeWidth.current -= 255)
-        setResizeColData([(rootSizeWidth.current-3)/2+"px", "6px", (rootSizeWidth.current-3)/2+"px"])
-        setResizeRowData([(rootSizeHeight.current-3)/2+"px", "6px", (rootSizeHeight.current-3)/2+"px"])
-    }, [])
 
     useEffect(() => {
         window.addEventListener('pagehide', saveLocalStorage); 
         return () => {
             window.removeEventListener('pagehide', saveLocalStorage)
         }
-    /* Stale Closure */
-    /* An event listener in React captures the current state, using an empty dependencie array will result in storing the values from first render.  */
-    }, [spawnedTab, activeTab, resizeMode, showTabArrow, htmlValue, cssValue, toggleWindow, currentSubTab, subActiveTabs, moActiveTab])
+        /* Stale Closure */
+        /* An event listener in React captures the current state, using an empty dependencie array will result in storing the values from first render.  */
+    }, [])
+
+    useEffect(() => {
+        saveData.current = JSON.stringify({ spawnedTab, activeTab, resizeMode, resizeColData, resizeRowData, showTabArrow, htmlValue, cssValue, toggleWindow, showArrows, currentSubTab, subActiveTabs, moActiveTab, initResizer })
+    }, [spawnedTab, activeTab, resizeMode, showTabArrow, htmlValue, cssValue, toggleWindow, currentSubTab, subActiveTabs, moActiveTab, initResizer])
 
     
     return (
