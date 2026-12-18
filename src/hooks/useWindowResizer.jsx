@@ -5,6 +5,7 @@ export default function useWindowResizer(
     resizeMode, 
     setResizeMode,
     resizeColData,
+    resizeRowData,
     setResizeColData,
     setResizeRowData,
     refMainWindow,
@@ -15,7 +16,8 @@ export default function useWindowResizer(
     toggleWindow,
     setToggleMobileLayout,
     setToggleWindow,
-    setShowArrows
+    setShowArrows,
+    initResizer
 ) {
 
     const navHeight = useRef(0)
@@ -30,13 +32,14 @@ export default function useWindowResizer(
             if (cx > (rootSizeWidth.current*0.88) && setShowArrows([false, true])) return
             if (cx > (rootSizeWidth.current*0.10) && cx < (rootSizeWidth.current*0.88) && setShowArrows([false, false])) return 
         }
+        rootSizeWidth.current = windowRoot.current.clientWidth;
         navArrowResizeHandler(cx)
         toggleLayoutHandler()
         setResizeColData(prev =>
             prev
                 /* .with(index, value) replace value by index from array */
                 .with(0, `${Math.max(0, Math.min(rootSizeWidth.current-rootBorder,(cx)))}px`)
-                .with(2, `${Math.min(rootSizeWidth.current, Math.max(8, (rootSizeWidth.current - cx - (rootBorder-2))))}px`)
+                .with(2, `${Math.min(rootSizeWidth.current, Math.max(0, (rootSizeWidth.current - cx - rootBorder)))}px`)
         )
     }
 
@@ -50,28 +53,46 @@ export default function useWindowResizer(
 
     function windowResizeHandler() {
 
-        const _total = resizeColData.reduce((accumulator, currentValue) => accumulator + parseFloat(currentValue), 0);
-        /* get percentage from left and right window */
-        const _colleft = (parseFloat(resizeColData[0]))/(_total / 100)
-        const _colright = (parseFloat(resizeColData[2]))/(_total / 100)
+        const _coltotal = resizeColData.reduce((accumulator, currentValue) => accumulator + parseFloat(currentValue), 0);
+        const _rowtotal = resizeRowData.reduce((accumulator, currentValue) => accumulator + parseFloat(currentValue), 0);
         
-        /* refresh root window size */
-        rootSizeWidth.current = window.innerWidth - (toggleMenu ? "255" : "0")
+        rootSizeWidth.current = window.innerWidth - (toggleMenu ? "255" : "0") 
+        if (Math.abs(_coltotal - rootSizeWidth.current) > 3) {
+                /* get percentage from left and right window */
+            const _colleft = (parseFloat(resizeColData[0]))/(_coltotal / 100)
+            const _colright = (parseFloat(resizeColData[2]))/(_coltotal / 100)
 
-        /* insert */
-        setResizeColData(prev =>
-            prev
+                /* insert */
+            setResizeColData(prev =>
+                prev
                 .with(0, `${(rootSizeWidth.current*(_colleft/100))}px`)
                 .with(2, `${(rootSizeWidth.current*(_colright/100))}px`)
             )
+        }
+
+        rootSizeHeight.current = window.innerHeight - navHeight.current
+        if (Math.abs(_rowtotal - rootSizeHeight.current) > 3) {
+                /* Row */
+            const _rowup = (parseFloat(resizeRowData[0]))/(_rowtotal / 100)
+            const _rowdown = (parseFloat(resizeRowData[2]))/(_rowtotal / 100)
+
+                /* insert */
+            setResizeRowData(prev =>
+                prev
+                    .with(0, `${(rootSizeHeight.current*(_rowup/100))}px`)
+                    .with(2, `${(rootSizeHeight.current*(_rowdown/100))}px`)
+            )
+        }
     }
 
     function rowResizeHandler(cy) {
+        
+        rootSizeHeight.current = windowRoot.current.clientHeight;
         setResizeRowData(prev =>
             prev
                 /* .with(index, value) replace value by index from array */
-                .with(0, `${Math.max(0, Math.min(rootSizeHeight.current-navHeight.current, (cy-navHeight.current)))}px`)
-                .with(2, `${Math.min(rootSizeHeight.current-navHeight.current, Math.max(0, (rootSizeHeight.current - cy )))}px`)
+                .with(0, `${Math.max(0, Math.min(rootSizeHeight.current-6,(cy-navHeight.current-4)))}px`)
+                .with(2, `${Math.min(rootSizeHeight.current-navHeight.current-6, Math.max(0, (rootSizeHeight.current - cy + navHeight.current - 4)))}px`)
         )
     }
 
@@ -86,7 +107,7 @@ export default function useWindowResizer(
 
         }
         if (resizeMode === 'row') {
-            rowResizeHandler(e.clientY)
+            rowResizeHandler(parseFloat(e.clientY))
         }
     }
 
@@ -135,20 +156,29 @@ export default function useWindowResizer(
 
     }, [windowResizeHandler, ""])
     
+    /* 
+     * useLayoutEffect executes after dom-commit and before browser-paint
+     * convert values from resize(Col|Row)Data to pixel values after rootWindow spawn.
+    */
+    useLayoutEffect(() => {
+        if (!toggleWindow || initResizer.current) return
+        initResizer.current = true
+        rootSizeWidth.current = windowRoot.current.clientWidth;
+        rootSizeHeight.current = windowRoot.current.clientHeight;
+        setResizeColData([(rootSizeWidth.current-rootBorder)/2+"px", "6px", (rootSizeWidth.current-rootBorder)/2+"px"])
+        setResizeRowData([(rootSizeHeight.current-8)/2+"px", "6px", (rootSizeHeight.current-8)/2+"px"])
+    }, [toggleWindow])
+
+    useLayoutEffect(() => {
+        if (!toggleWindow) return
+        windowResizeHandler()
+    }, [toggleMenu])
 
     useLayoutEffect(() => {
         navHeight.current = window.document.querySelector('nav').offsetHeight
         toggleLayoutHandler()
     }, [])
 
-
-
-    useLayoutEffect(() => {
-        if (!toggleWindow) return
-        /*rootSizeWidth.current += (toggleMenu ? -255 : 255) */
-        windowResizeHandler()
-
-    }, [toggleMenu])
 
     /* round nav bar || toggle close button after loading from session */
     useLayoutEffect(() => {
@@ -158,12 +188,15 @@ export default function useWindowResizer(
                 windowResizeHandler()
                 rootSizeWidth.current -= 255
             }
-
-        } else {
+        } else if (!toggleWindow) {
+            rootSizeWidth.current = windowRoot.current.clientWidth;
+            rootSizeHeight.current = windowRoot.current.clientHeight;
             setToggleWindow(true)
+            /*
             if (spawnedTab.length === 1) {
                 windowResizeHandler()
             }
+                */
         }
     }, [spawnedTab, ""])
 

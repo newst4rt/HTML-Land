@@ -70,12 +70,11 @@ export function insertInnerHtml(value) {
     )
 }
 
-/* Core */
-
 /*
-  * Split all attributes from a HTML Tag. 
+  * Split all attributes from HTML Tag. 
   * example: <input type="button" class="btn" disabled>
   * => [ 'input', 'type="button"', 'class="btn"', 'disabled' ]
+  * https://gist.github.com/newst4rt/d6dd7d80cc876eb1ec2b987bec215e72
 */
 export function splitTag(input) {
     return input?.match(new RegExp(`(\/?\\w+)=?([\'\"\`])?.*?\\2`, 'gsm')) || false
